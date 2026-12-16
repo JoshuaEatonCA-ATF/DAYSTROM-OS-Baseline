@@ -1,0 +1,45 @@
+# DAYSTROM OS Baseline — Generic Ubuntu 24.04.5 LTS Reference Profile
+profile_id: ubuntu-reference
+display_name: "Ubuntu 24.04.5 LTS Reference Environment (Unmodified)"
+baseline_version: "0.0.1"
+supported_architectures: ["amd64", "arm64"]
+ubuntu_release: "24.04.5 LTS (Noble Numbat)"
+gpu_driver_expected: false
+purpose: >
+  Establishes a clean, unmodified Ubuntu 24.04.5 LTS server reference environment
+  with baseline system, inspection, and verification tooling—without NVIDIA proprietary
+  drivers or experimental DAYSTROM Labs components.
+
+manifest_references:
+  amd64: "manifests/amd64/ubuntu-24.04.5-amd64.json"
+  arm64: "manifests/arm64/ubuntu-24.04.5-arm64.json"
+
+apt_packages:
+  core_verification:
+    - ca-certificates
+    - curl
+    - gnupg
+    - jq
+    - lsb-release
+    - apt-transport-https
+  system_inspection:
+    - sysstat
+    - lm-sensors
+    - pciutils
+    - usbutils
+    - dmidecode
+    - iproute2
+    - ethtool
+    - nvme-cli
+  optional_development:
+    - build-essential
+    - cmake
+    - ninja-build
+    - git
+    - python3
+    - python3-venv
+
+excluded_from_baseline:
+  - "nvidia-driver-* (not applicable on generic CPU-only Ubuntu hosts)"
+  - "prometheus / opentelemetry-collector (future DAYSTROM candidates only)"
+  - "docker snap (never install Docker as a snap)"

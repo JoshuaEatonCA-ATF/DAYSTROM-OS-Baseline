@@ -1,0 +1,38 @@
+# DAYSTROM OS Baseline — Virtual AMD64 Development Environment Profile
+profile_id: virtual-amd64
+display_name: "Virtual AMD64 Development Environment (Ubuntu 24.04.5 LTS)"
+baseline_version: "0.0.1"
+supported_architectures: ["amd64"]
+hypervisors_supported:
+  - "Linux x86_64 KVM / QEMU / libvirt"
+  - "Cloud AMD64 VMs (Ubuntu 24.04 LTS)"
+  - "GitHub Actions ubuntu-24.04 runners"
+ubuntu_release: "24.04.5 LTS (Noble Numbat)"
+base_image_reference: "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img"
+gpu_driver_expected: false
+cuda_execution_supported: false
+manifest_reference: "manifests/amd64/ubuntu-24.04.5-amd64.json"
+
+limitations:
+  - "Default virtual-amd64 environments have no attached NVIDIA GPU; GPU/CUDA validation is skipped unless running on dedicated physical/passthrough workstation hardware (e.g., RTX PRO 6000 Blackwell)."
+  - "Used to validate AMD64 package resolution, cloud-init provisioning, CI checks, and cross-architecture script portability."
+
+apt_packages:
+  base_tools:
+    - ca-certificates
+    - curl
+    - git
+    - gnupg
+    - jq
+    - shellcheck
+    - yamllint
+    - python3
+    - python3-yaml
+    - python3-jsonschema
+  system_and_build:
+    - build-essential
+    - cmake
+    - ninja-build
+    - cloud-init
+    - sysstat
+    - iproute2

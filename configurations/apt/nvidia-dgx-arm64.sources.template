@@ -1,0 +1,20 @@
+# Reference deb822 APT sources for NVIDIA DGX OS 7 (ARM64 / SBSA — Ubuntu 24.04 Noble)
+# Inspected from official NVIDIA dgx-repo-files.tgz (ARM64) on 2026-12-16.
+# IMPORTANT: Do NOT copy GPG keys from Git; acquire keyrings directly from official NVIDIA packages:
+#   https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/dgx-repo-files.tgz
+#   https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/cuda-keyring_1.1-1_all.deb
+#
+# PLATFORM NOTE:
+#   - DGX Spark (GB10): Uses Ubuntu Inbox OFED 50.0-2; do NOT enable DOCA-OFED.
+#   - DGX Station (GB300) / DGX GB200 / DGX GB300: May additionally enable doca-bos8-latest-repo.
+
+Types: deb
+URIs: https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/
+Suites: noble noble-updates
+Components: common dgx
+Signed-By: /usr/share/keyrings/dgx_debian_prod.gpg
+
+Types: deb
+URIs: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/
+Suites: /
+Signed-By: /usr/share/keyrings/cuda_debian_prod.gpg

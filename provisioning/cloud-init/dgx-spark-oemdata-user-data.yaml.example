@@ -1,0 +1,32 @@
+#cloud-config
+# DAYSTROM OS Baseline — Example cloud-init user-data for NVIDIA DGX Spark Founders Edition (OEMDATA)
+#
+# Prerequisites (verified from NVIDIA DGX Spark Enterprise Custom Install Guide, Nov 2026):
+#   1. Requires DGX Spark October 2026 Release (DGX OS 7.6.0 / nvidia-spark-cloud-init) or later.
+#   2. Must be placed in the root of a FAT32 or ISO 9660 USB partition labeled EXACTLY "OEMDATA" (uppercase)
+#      alongside "meta-data".
+#   3. USB drive MUST be attached BEFORE power-on (ignored silently if inserted after boot starts).
+#   4. SECURITY WARNING: Do NOT place cleartext production passwords on FAT32 USB media. Use SSH keys
+#      or an approved password hash per your organizational security policy.
+#   5. Creating a user skips the interactive Out-of-Box Experience (OOBE). By automating provisioning,
+#      the administrator acknowledges acceptance of the NVIDIA Software License Agreement and CUDA EULA.
+
+hostname: daystrom-spark-baseline
+manage_etc_hosts: true
+timezone: UTC
+
+users:
+  - name: replace-with-approved-admin-user
+    gecos: "DAYSTROM Baseline Administrator"
+    groups: [adm, dialout, cdrom, floppy, sudo, audio, dip, video, plugdev, netdev, docker]
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAA...REPLACE_WITH_APPROVED_SSH_PUBLIC_KEY... admin@org"
+
+ssh_pwauth: false
+disable_root: true
+
+runcmd:
+  - [sh, -c, "mkdir -p /etc/cloud && touch /etc/cloud/cloud-init.disabled"]
+  - [sh, -c, "echo 'DAYSTROM OS Baseline cloud-init first-boot completed' > /var/log/daystrom-baseline-firstboot.log"]

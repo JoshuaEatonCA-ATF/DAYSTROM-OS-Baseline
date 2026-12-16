@@ -1,0 +1,51 @@
+# DAYSTROM OS Baseline — NVIDIA DGX Spark Founders Edition Reference Profile
+profile_id: dgx-spark-reference
+display_name: "NVIDIA DGX Spark Founders Edition (GB10 Grace Blackwell) Reference"
+baseline_version: "0.0.1"
+supported_architectures: ["arm64"]
+hardware_target: "NVIDIA DGX Spark Founders Edition (GB10, 20-core ARM, 128 GB / 64 GB UMA)"
+ubuntu_release: "24.04.5 LTS (Noble Numbat)"
+dgx_os_release: "7.6.0"
+kernel_variant: "linux-nvidia-hwe-24.04 (4 KB page size, 7.0.0-1019)"
+gpu_driver_expected: true
+hardware_validation_status: "hardware_validation_pending"
+manifest_reference: "manifests/dgx-spark/dgx-spark-gb10.json"
+
+provisioning_method:
+  primary: "Official NVIDIA DGX Spark Founders Edition Recovery Archive (.tar.gz) from developer.nvidia.com"
+  enterprise_automation: "cloud-init via FAT32 OEMDATA USB partition (nvidia-spark-cloud-init, Oct 2026 release+)"
+  warning: >
+    Do NOT use the Enterprise DGX OS 7 ARM64 ISO to reimage a DGX Spark Founders Edition.
+    Do NOT assume OEM GB10 partner images are identical to Founders Edition images.
+
+platform_default_packages:
+  - dgx-release
+  - linux-nvidia-hwe-24.04
+  - linux-tools-nvidia-hwe-24.04
+  - nvidia-driver-pinning-580
+  - nvidia-driver-580-open
+  - libnvidia-nscq
+  - nvidia-modprobe
+  - nvidia-system-core
+  - nvidia-system-station
+  - nv-persistence-mode
+  - cuda-toolkit-13-0
+  - datacenter-gpu-manager-4-cuda13
+  - docker-ce
+  - nvidia-container-toolkit
+  - dgx-dashboard
+  - dgx-spark-ota-update-meta
+  - dgx-spark-mlnx-hotplug
+  - nvidia-spark-mlnx-firmware-manager
+  - rdma-core
+
+enabled_services_reference:
+  - nvidia-persistenced
+  - nvidia-dcgm
+  - docker
+
+explicitly_excluded_packages:
+  - "nvidia-fabricmanager (NO NVSwitch on DGX Spark)"
+  - "doca-bos8-latest-repo / doca-ofed (DGX Spark uses Ubuntu Inbox OFED 50.0-2)"
+  - "linux-nvidia-64k-hwe-24.04 (DGX Spark requires 4 KB kernel)"
+  - "docker snap (conflicts with nvidia-container-toolkit)"
