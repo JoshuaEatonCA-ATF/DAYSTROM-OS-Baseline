@@ -1,0 +1,16 @@
+# Reference deb822 APT sources for NVIDIA DGX OS 7 / CUDA (x86_64 — Ubuntu 24.04 Noble)
+# Inspected from official NVIDIA dgx-repo-files.tgz (x86_64) on 2026-12-16.
+# IMPORTANT: Acquire keyrings directly from official NVIDIA packages:
+#   https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/dgx-repo-files.tgz
+#   https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb
+
+Types: deb
+URIs: https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/
+Suites: noble noble-updates
+Components: common dgx
+Signed-By: /usr/share/keyrings/dgx_debian_prod.gpg
+
+Types: deb
+URIs: https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/
+Suites: /
+Signed-By: /usr/share/keyrings/cuda_debian_prod.gpg

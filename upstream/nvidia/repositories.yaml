@@ -1,0 +1,114 @@
+# Official NVIDIA APT & Software Repositories for Ubuntu 24.04 LTS (Noble)
+# Retrieval Date (UTC): 2026-12-16
+# Source: Directly inspected from NVIDIA official dgx-repo-files.tgz and live InRelease metadata.
+# Note: GPG keyring binaries are NOT committed to this repository; retrieve via official NVIDIA packages.
+
+retrieval_date_utc: "2026-12-16"
+
+repo_bootstrap_archives:
+  - id: dgx-repo-files-arm64
+    url: "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/dgx-repo-files.tgz"
+    architecture: "arm64"
+    sha256: "7beadb92b384475e66b69bd498fad611b2ab968348c302dd68d1681c75d981a2"
+    contents_summary:
+      - "/etc/apt/sources.list.d/dgx.sources"
+      - "/etc/apt/sources.list.d/cuda-compute-repo.sources"
+      - "/etc/apt/sources.list.d/doca-bos8-latest.sources"
+      - "/etc/apt/sources.list.d/nvhpc.sources"
+      - "/etc/apt/sources.list.d/ai-workbench-desktop.sources"
+      - "/etc/apt/preferences.d/{nvidia-dgx,cuda-compute-repo,doca-repo,hpc-sdk-repo}"
+      - "/usr/share/keyrings/*.gpg (7 official NVIDIA/Mellanox/Docker keyrings)"
+    verification_status: "inspected"
+
+  - id: dgx-repo-files-x86_64
+    url: "https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/dgx-repo-files.tgz"
+    architecture: "amd64"
+    sha256: "19af9bb33b3878484c537b1620af2a40e0ed1fde7fcd91d430bdfb6eca6902de"
+    verification_status: "inspected"
+
+apt_repositories:
+  - id: nvidia-baseos-arm64
+    name: "NVIDIA Base OS 7 Repository (ARM64)"
+    uri: "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/"
+    suites: ["noble", "noble-updates"]
+    components: ["common", "dgx"]
+    apt_pin_priority: 600
+    keyring_path: "/usr/share/keyrings/dgx_debian_prod.gpg"
+    observed_inrelease_date: "Mon, 23 Nov 2026 21:21:03 UTC"
+    applicable_platforms: ["DGX Spark", "DGX Station GB300", "DGX GB200", "DGX GB300"]
+    verification_status: "inspected"
+
+  - id: nvidia-baseos-x86_64
+    name: "NVIDIA Base OS 7 Repository (x86_64)"
+    uri: "https://repo.download.nvidia.com/baseos/ubuntu/noble/x86_64/"
+    suites: ["noble", "noble-updates"]
+    components: ["common", "dgx"]
+    apt_pin_priority: 600
+    keyring_path: "/usr/share/keyrings/dgx_debian_prod.gpg"
+    observed_inrelease_date: "Mon, 23 Nov 2026 21:21:07 UTC"
+    applicable_platforms: ["DGX A100/H100/H200/B200/B300", "DGX Station A100/A800"]
+    verification_status: "inspected"
+
+  - id: nvidia-cuda-ubuntu2404-sbsa
+    name: "NVIDIA CUDA Compute Repository (Ubuntu 24.04 ARM64 SBSA)"
+    uri: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/"
+    suites: ["/"]
+    apt_pin_priority: 580
+    keyring_package: "cuda-keyring"
+    keyring_package_url: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/cuda-keyring_1.1-1_all.deb"
+    keyring_package_sha256: "6ea7d2737648936820e85677177957a0f6521b840d98eb0bbae0a4f003fa7249"
+    observed_inrelease_date: "Tue, 15 Dec 2026 04:03:25 +0000"
+    applicable_platforms: ["DGX Spark", "DGX Station GB300", "DGX GB200", "DGX GB300", "Generic ARM64 SBSA + NVIDIA GPU"]
+    verification_status: "inspected"
+
+  - id: nvidia-cuda-ubuntu2404-x86_64
+    name: "NVIDIA CUDA Compute Repository (Ubuntu 24.04 x86_64)"
+    uri: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/"
+    suites: ["/"]
+    apt_pin_priority: 580
+    keyring_package: "cuda-keyring"
+    keyring_package_url: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb"
+    keyring_package_sha256: "d2a6b11c096396d868758b86dab1823b25e14d70333f1dfa74da5ddaf6a06dba"
+    observed_inrelease_date: "Tue, 15 Dec 2026 04:02:59 +0000"
+    applicable_platforms: ["AMD64 Workstations (RTX PRO 6000 Blackwell)", "DGX x86_64 servers"]
+    verification_status: "inspected"
+
+  - id: nvidia-doca-bos8-arm64
+    name: "NVIDIA DOCA BaseOS Repository (Ubuntu 24.04 ARM64 SBSA)"
+    uri: "https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/arm64-sbsa/"
+    suites: ["/"]
+    apt_pin_priority: 590
+    applicable_platforms: ["DGX GB200", "DGX GB300", "DGX Station GB300"]
+    excluded_platforms: ["DGX Spark (uses Inbox OFED 50.0-2; no doca-ofed support)"]
+    verification_status: "inspected"
+
+  - id: nvidia-doca-bos8-x86_64
+    name: "NVIDIA DOCA BaseOS Repository (Ubuntu 24.04 x86_64)"
+    uri: "https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/x86_64/"
+    suites: ["/"]
+    apt_pin_priority: 590
+    applicable_platforms: ["DGX B300", "DGX B200", "DGX H100/H200", "DGX A100"]
+    excluded_platforms: ["DGX Station A100/A800 (DOCA-OFED not required)"]
+    verification_status: "inspected"
+
+  - id: nvidia-container-toolkit-repo
+    name: "NVIDIA libnvidia-container / Container Toolkit Repository"
+    uri: "https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH)/"
+    notes: "Also mirrored in NVIDIA CUDA Compute and BaseOS repositories."
+    verification_status: "documented"
+
+  - id: nvidia-hpcsdk-arm64
+    name: "NVIDIA HPC SDK Repository (ARM64)"
+    uri: "https://developer.download.nvidia.com/hpc-sdk/ubuntu/arm64/"
+    suites: ["/"]
+    apt_pin_priority: 600
+    status_in_baseline: "officially_supported_optional"
+    verification_status: "inspected"
+
+  - id: nvidia-hpcsdk-amd64
+    name: "NVIDIA HPC SDK Repository (AMD64)"
+    uri: "https://developer.download.nvidia.com/hpc-sdk/ubuntu/amd64/"
+    suites: ["/"]
+    apt_pin_priority: 600
+    status_in_baseline: "officially_supported_optional"
+    verification_status: "inspected"

@@ -1,0 +1,270 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_version": "0.0.1",
+  "manifest_id": "ubuntu-24.04.5-amd64",
+  "platform": "Generic Ubuntu 24.04.5 LTS (AMD64 / x86_64)",
+  "architecture": "amd64",
+  "ubuntu_base": "Ubuntu 24.04.5 LTS (Noble Numbat)",
+  "dgx_os_version": null,
+  "retrieved_utc": "2026-12-16T15:24:00Z",
+  "notes": [
+    "Package versions verified directly from official Canonical ubuntu-24.04.5-live-server-amd64.manifest (2026-09-09), noble-server-cloudimg-amd64.manifest (build 20261215), and live Ubuntu 24.04.5 LTS amd64 host APT metadata.",
+    "Image SHA-256 checksums retrieved directly from https://releases.ubuntu.com/24.04/SHA256SUMS and https://cloud-images.ubuntu.com/noble/current/SHA256SUMS."
+  ],
+  "upstream_repositories": [
+    {
+      "id": "ubuntu-archive-amd64",
+      "uri": "https://archive.ubuntu.com/ubuntu/",
+      "suites": ["noble", "noble-updates", "noble-backports", "noble-security"],
+      "components": ["main", "restricted", "universe", "multiverse"],
+      "verification_status": "inspected"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "ubuntu-24.04.5-live-server-amd64.iso",
+      "type": "live-server-iso",
+      "source_url": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5-live-server-amd64.iso",
+      "checksum_algorithm": "sha256",
+      "checksum_value": "97f3d7ffb032c3eb3b23d2c8be9cc76e60c2c1f2c0146ba5ba9fe01cafae0fd8",
+      "redistribution_allowed": true,
+      "verification_status": "inspected",
+      "notes": "Official Canonical AMD64 Server ISO (3.8G, released 2026-09-09)."
+    },
+    {
+      "name": "ubuntu-24.04.5.1-desktop-amd64.iso",
+      "type": "desktop-iso",
+      "source_url": "https://releases.ubuntu.com/24.04/ubuntu-24.04.5.1-desktop-amd64.iso",
+      "checksum_algorithm": "sha256",
+      "checksum_value": "4da4a0c9035da8e68a59a838674f403f0a54472c78a83b4fb7f78d03588f85a7",
+      "redistribution_allowed": true,
+      "verification_status": "inspected",
+      "notes": "Official Canonical AMD64 Desktop ISO (5.8G, released 2026-09-14)."
+    },
+    {
+      "name": "noble-server-cloudimg-amd64.img",
+      "type": "qcow2-uefi-gpt",
+      "source_url": "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-amd64.img",
+      "checksum_algorithm": "sha256",
+      "checksum_value": "8b30889c4dd7210ebb9a875fb57ea0a678064afcbeea2c73fc921352dacf8757",
+      "redistribution_allowed": true,
+      "verification_status": "inspected",
+      "notes": "Canonical daily build 20261215 AMD64 QCOW2 image suitable for virtual-amd64 development environments."
+    }
+  ],
+  "packages": [
+    {
+      "package_name": "linux-image-generic",
+      "package_version": "6.8.0-139.139",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "ubuntu-24.04.5-live-server-amd64.manifest",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-only",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["linux-image-6.8.0-139-generic"],
+      "verification_status": "inspected",
+      "notes": "noble-updates candidate on 2026-12-16 is 6.8.0-149.149; HWE kernel package linux-generic-hwe-24.04 is 7.0.0-43.43~24.04.1."
+    },
+    {
+      "package_name": "systemd",
+      "package_version": "255.4-1ubuntu8.18",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "LGPL-2.1-or-later",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["libc6", "libsystemd-shared"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "libc6",
+      "package_version": "2.39-0ubuntu8.12",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "LGPL-2.1-or-later",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["libgcc-s1"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "coreutils",
+      "package_version": "9.4-3ubuntu6.3",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "GPL-3.0-or-later",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["libc6", "libacl1", "libattr1", "libgmp10", "libselinux1"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "apt",
+      "package_version": "2.8.4ubuntu0.1",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-or-later",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["dpkg", "ubuntu-keyring", "libapt-pkg6.0t64"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "dpkg",
+      "package_version": "1.22.6ubuntu6.6",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-or-later",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["tar", "libc6"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "grub-efi-amd64",
+      "package_version": "2.12-1ubuntu7.3",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "GPL-3.0-or-later",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["grub-common", "grub-efi-amd64-bin"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "cloud-init",
+      "package_version": "26.2-0ubuntu1~24.04.2",
+      "architecture": "all",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "GPL-3.0-only OR Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64"],
+      "dependencies": ["python3", "netplan.io"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "python3",
+      "package_version": "3.12.3-0ubuntu2.1",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "PSF-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["python3.12"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "gcc",
+      "package_version": "4:13.2.0-7ubuntu1",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble",
+      "cryptographic_checksum": null,
+      "license": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["gcc-13", "cpp"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "clang",
+      "package_version": "1:18.0-59~exp2",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble/universe",
+      "cryptographic_checksum": null,
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["clang-18"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "cmake",
+      "package_version": "3.28.3-1build7",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble",
+      "cryptographic_checksum": null,
+      "license": "BSD-3-Clause",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["generic-amd64", "virtual-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["cmake-data"],
+      "verification_status": "installed_verified"
+    },
+    {
+      "package_name": "rdma-core",
+      "package_version": "50.0-2ubuntu0.2",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble-updates",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-only OR BSD-2-Clause",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["generic-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["libibverbs1", "librdmacm1t64"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "libucx0",
+      "package_version": "1.16.0+ds-5ubuntu1",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble/universe",
+      "cryptographic_checksum": null,
+      "license": "BSD-3-Clause",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["generic-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["rdma-core"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "openmpi-bin",
+      "package_version": "4.1.6-7ubuntu2",
+      "architecture": "amd64",
+      "upstream_repository": "https://archive.ubuntu.com/ubuntu/",
+      "source_revision": "noble/universe",
+      "cryptographic_checksum": null,
+      "license": "BSD-3-Clause",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["generic-amd64", "rtx-pro-6000-blackwell"],
+      "dependencies": ["libopenmpi3t64"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "cuda-keyring",
+      "package_version": "1.1-1",
+      "architecture": "all",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "d2a6b11c096396d868758b86dab1823b25e14d70333f1dfa74da5ddaf6a06dba"
+      },
+      "license": "NVIDIA CUDA Toolkit EULA",
+      "installation_status": "officially_supported_optional",
+      "hardware_compatibility": ["rtx-pro-6000-blackwell"],
+      "dependencies": [],
+      "verification_status": "inspected",
+      "notes": "Only applicable on AMD64 nodes equipped with supported NVIDIA GPUs."
+    }
+  ]
+}

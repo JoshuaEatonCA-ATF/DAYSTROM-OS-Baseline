@@ -1,0 +1,51 @@
+name: Ubuntu 24.04 Multi-Arch Smoke Test
+
+on:
+  push:
+    branches: ["main", "init/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu-smoke:
+    name: Ubuntu 24.04 Smoke (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: amd64-native
+            runner: ubuntu-24.04
+            expected_arch: x86_64
+            profile: virtual-amd64
+          - label: arm64-native
+            runner: ubuntu-24.04-arm
+            expected_arch: aarch64
+            profile: virtual-arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Verify Ubuntu 24.04 and native CPU architecture
+        run: |
+          uname -a
+          cat /etc/os-release
+          test "$(uname -m)" = "${{ matrix.expected_arch }}"
+
+      - name: Run prerequisite and profile dependency checks
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq jq python3-yaml
+          bash scripts/check-prerequisites.sh --json
+          bash scripts/check-dependencies.sh --profile "${{ matrix.profile }}"
+
+      - name: Verify reproducible inventory and dry-run setup
+        run: |
+          bash scripts/setup-ubuntu-reference.sh --dry-run
+          bash scripts/generate-inventory.sh --output /tmp/ci-inventory.json
+          jq -e '.package_count > 100 and .host.nvidia_driver_version == null' /tmp/ci-inventory.json >/dev/null
+          bash benchmarks/run-cpu-os-baseline.sh --output /tmp/ci-bench.json
+          jq -e '.metrics.gpu_utilization.status == "hardware_validation_pending"' /tmp/ci-bench.json >/dev/null

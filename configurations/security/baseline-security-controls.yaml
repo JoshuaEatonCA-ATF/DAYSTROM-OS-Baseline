@@ -1,0 +1,39 @@
+# DAYSTROM OS Baseline — Reference Security Controls Configuration
+# Preserves unmodified Ubuntu 24.04 LTS & NVIDIA DGX OS 7 security protections.
+# Note: Specialized DAYSTROM security governance (Project TRON) is explicitly out of scope here.
+
+baseline_version: "0.0.1"
+policy: "preserve_upstream_protections"
+
+controls:
+  apt_package_verification:
+    require_signed_repositories: true
+    minimum_rsa_key_bits: 2048
+    allowed_modern_algorithms: ["RSA>=2048", "Ed25519", "Ed448"]
+    disallow_trusted_yes_on_public_networks: true
+    notes: "Ubuntu 24.04 APT enforces >=2048-bit RSA / Ed25519 / Ed448 signing keys. Use deb822 Signed-By."
+
+  mandatory_access_control:
+    framework: "AppArmor"
+    restrict_unprivileged_userns: true
+    notes: "Preserve Ubuntu 24.04 default kernel.apparmor_restrict_unprivileged_userns=1."
+
+  boot_and_firmware:
+    uefi_secure_boot: "enabled_by_default"
+    tpm_2_0: "enabled_where_present"
+    fwupd_only_trusted: true
+    notes: "OnlyTrusted=false in /etc/fwupd/fwupd.conf is permitted ONLY for controlled air-gapped vendor mirrors per NVIDIA documentation."
+
+  privilege_separation:
+    root_ssh_login: "prohibited"
+    ssh_authentication: "publickey_preferred"
+    sudo_auditing: "systemd-journald"
+
+  network_exposure:
+    host_firewall: "ufw (deny incoming by default; allow SSH and explicitly approved lab services)"
+    tls_minimum_version: "TLS 1.2 (TLS 1.0/1.1 disabled system-wide in OpenSSL and GnuTLS on Ubuntu 24.04)"
+    wireless_hardware_controls: "DGX Spark UEFI supports disabling Wi-Fi and Bluetooth for isolated deployments."
+
+  logging_and_auditing:
+    journald_persistence: "persistent"
+    unattended_security_updates: "enabled on generic Ubuntu; manually controlled on DGX compute nodes per NVIDIA guidance"

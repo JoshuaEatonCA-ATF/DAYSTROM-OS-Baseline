@@ -1,0 +1,47 @@
+# DAYSTROM OS Baseline — NVIDIA DGX Station (GB300 Grace Blackwell Ultra) Reference Profile
+profile_id: dgx-station-reference
+display_name: "NVIDIA DGX Station (GB300 Grace Blackwell Ultra) Reference"
+baseline_version: "0.0.1"
+supported_architectures: ["arm64"]
+hardware_target: "NVIDIA DGX Station GB300 (72-core Grace Neoverse V2, 496 GB LPDDR5X + 252 GB HBM3e, ConnectX-8)"
+ubuntu_release: "24.04 LTS (Ubuntu with NVIDIA AI Developer Tools)"
+dgx_os_release: "7.6.0-aligned"
+kernel_variant: "linux-nvidia-64k-hwe-24.04 (64 KB page size)"
+gpu_driver_expected: true
+hardware_validation_status: "hardware_validation_pending"
+manifest_reference: "manifests/dgx-station/dgx-station-gb300.json"
+
+provisioning_method:
+  primary: "OEM-supplied recovery image via USB or BMC Virtual Media (Redfish)"
+  firmware_updates: "BMC Redfish UpdateService + OEM-signed UEFI capsule updates"
+  warning: >
+    This profile targets the ARM64 GB300 DGX Station. Legacy x86_64 DGX Station A100/A800 systems
+    use linux-generic (4 KB x86_64) and do NOT require DOCA-OFED.
+
+platform_default_packages:
+  - linux-nvidia-64k-hwe-24.04
+  - linux-tools-nvidia-64k-hwe-24.04
+  - nvidia-driver-pinning-580
+  - nvidia-driver-580-open
+  - libnvidia-nscq
+  - nvidia-modprobe
+  - nvidia-system-core
+  - nvidia-system-station
+  - dgxstation-desktop
+  - nv-persistence-mode
+  - cuda-toolkit-13-0
+  - datacenter-gpu-manager-4-cuda13
+  - doca-bos8-latest-repo
+  - nvidia-system-mlnx-drivers
+  - docker-ce
+  - nvidia-container-toolkit
+
+enabled_services_reference:
+  - nvidia-persistenced
+  - nvidia-dcgm
+  - docker
+
+explicitly_excluded_packages:
+  - "linux-nvidia-hwe-24.04 (4 KB Spark kernel; GB300 requires 64 KB kernel)"
+  - "dgx-spark-* packages (GB10 Spark-specific only)"
+  - "docker snap (conflicts with nvidia-container-toolkit)"

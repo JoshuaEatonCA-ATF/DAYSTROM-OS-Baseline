@@ -1,0 +1,40 @@
+# DAYSTROM OS Baseline — Virtual ARM64 Development Environment Profile
+profile_id: virtual-arm64
+display_name: "Virtual ARM64 Development Environment (Ubuntu 24.04.5 LTS)"
+baseline_version: "0.0.1"
+supported_architectures: ["arm64"]
+hypervisors_supported:
+  - "Apple Silicon macOS (UTM / QEMU / OrbStack / Multipass / Lima / Parallels)"
+  - "Linux ARM64 KVM / QEMU"
+  - "Cloud ARM64 VMs (Ubuntu 24.04 LTS)"
+ubuntu_release: "24.04.5 LTS (Noble Numbat)"
+base_image_reference: "https://cloud-images.ubuntu.com/noble/current/noble-server-cloudimg-arm64.img"
+gpu_driver_expected: false
+cuda_execution_supported: false
+manifest_reference: "manifests/arm64/ubuntu-24.04.5-arm64.json"
+
+critical_limitations:
+  - "NVIDIA GPU drivers and CUDA CANNOT execute inside an Apple Silicon virtual machine."
+  - "GPU passthrough virtualization is NOT supported on NVIDIA DGX Spark."
+  - "This profile validates general ARM64 Linux behavior, cloud-init provisioning, APT package management, build toolchains, shell scripts, manifests, and platform-independent services only."
+  - "All GPU, CUDA, NCCL, TensorRT, ConnectX-7 RDMA, and UEFI/EC/TPM firmware tests MUST remain marked pending until physical hardware is available."
+
+apt_packages:
+  base_tools:
+    - ca-certificates
+    - curl
+    - git
+    - gnupg
+    - jq
+    - shellcheck
+    - yamllint
+    - python3
+    - python3-yaml
+    - python3-jsonschema
+  system_and_build:
+    - build-essential
+    - cmake
+    - ninja-build
+    - cloud-init
+    - sysstat
+    - iproute2

@@ -1,0 +1,81 @@
+# NVIDIA DGX Spark (GB10 Grace Blackwell) Primary Reference Platform Metadata
+# Retrieval Date (UTC): 2026-12-16
+# Official Sources:
+#   - https://docs.nvidia.com/dgx/dgx-spark/
+#   - https://docs.nvidia.com/dgx/dgx-spark/release-notes.html (Last updated Dec 10, 2026)
+#   - https://docs.nvidia.com/dgx/dgx-spark/hardware.html
+#   - https://docs.nvidia.com/dgx/dgx-spark/system-recovery.html
+#   - https://docs.nvidia.com/dgx/dgx-spark/enterprise-custom-install.html
+#   - https://docs.nvidia.com/dgx/dgx-spark/known-issues.html
+
+platform:
+  name: "NVIDIA DGX Spark (Founders Edition)"
+  role_in_daystrom: "Primary reference hardware platform for DAYSTROM OS Baseline v0.0.1"
+  soc: "NVIDIA GB10 Grace Blackwell Superchip"
+  architecture: "arm64 (AArch64)"
+  docs_last_updated: "2026-12-10"
+  retrieval_date_utc: "2026-12-16"
+  oem_distinction_notice: >
+    These software and firmware versions apply ONLY to the NVIDIA DGX Spark Founders Edition.
+    Third-party OEM GB10 systems (e.g., Dell Pro Max with Grace Blackwell, ASUS, HP, Lenovo, etc.)
+    ship OEM-specific recovery media, BIOS/UEFI firmware, and update cadences from their respective vendors.
+
+hardware_specifications:
+  cpu: "20-core Arm processor (10x Cortex-X925 + 10x Cortex-A725)"
+  gpu: "Integrated NVIDIA Blackwell GPU (6,144 CUDA cores, 5th-gen Tensor Cores, 4th-gen RT Cores, 2 Copy Engines)"
+  memory: "128 GB (also 64 GB SKU supported since Oct 2026) LPDDR5x 8533 unified memory (UMA), 256-bit (16 channels), 273 GB/s"
+  storage: "1 TB or 4 TB M.2 NVMe SSD with TCG Opal self-encryption"
+  networking:
+    - "1x RJ-45 10 GbE"
+    - "NVIDIA ConnectX-7 SmartNIC (2x QSFP ports; hot-plug power management saves up to 18W)"
+    - "Wi-Fi 7, Bluetooth 5.4 (can be disabled in UEFI)"
+  connectivity: "4x USB Type-C (1x USB-PD power input), 1x HDMI 2.1a"
+  media: "1x NVENC, 1x NVDEC"
+  power: "240W external USB-PD power supply (mandatory); 140W SoC TDP + 100W system budget"
+  dimensions_mm: "150 x 150 x 50.5"
+  weight_kg: 1.2
+  thermal_zones_sysfs:
+    - {index: 0, name: "TSOC", description: "SoC package temperature"}
+    - {index: 1, name: "TS0E", description: "Maximum E-core temperature (cores 0-4)"}
+    - {index: 2, name: "TS0P", description: "Maximum P-core temperature (cores 5-9)"}
+    - {index: 3, name: "TS1E", description: "Maximum E-core temperature (cores 10-14)"}
+    - {index: 4, name: "TS1P", description: "Maximum P-core temperature (cores 15-19)"}
+    - {index: 5, name: "TGPU", description: "Maximum GPU temperature"}
+    - {index: 6, name: "TUNC", description: "Maximum uncore temperature"}
+
+current_software_and_firmware_versions_founders_edition:
+  nvidia_dgx_os: "7.6.0"
+  ubuntu_base: "Ubuntu 24.04.5 LTS"
+  nvidia_gpu_driver: "580.178.04 (Canonical signed open kernel module stack)"
+  nvidia_cuda_toolkit: "13.0.3"
+  nvidia_tensorrt: "10.14.1"
+  nccl_release_note_ref: "2.30u1 (June 2026 3-node ring topology); DGX OS 7.6.0 repo provides 2.31.2 / 2.32.7"
+  canonical_kernel: "7.0.0-1019 (linux-nvidia 4 KB page size)"
+  uefi: "1.111.17"
+  embedded_controller_ec: "3.13.7"
+  usb_power_delivery_pd: "0.5.25"
+  trusted_platform_module_tpm: "7.516.1"
+  system_on_chip_soc: "2.158.15"
+  networking_driver_stack: "Inbox OFED 50.0-2 (NO doca-ofed support on DGX Spark)"
+
+platform_constraints_and_known_issues:
+  - "GPU passthrough for virtualization environments is NOT supported on DGX Spark."
+  - "NVIDIA Fabric Manager is NOT used on DGX Spark (no NVSwitch fabric)."
+  - "DOCA-OFED is NOT supported on DGX Spark; uses Ubuntu Inbox OFED 50.0-2."
+  - "nvidia-smi reports 'Memory-Usage: Not Supported' due to integrated GPU / Unified Memory Architecture (UMA)."
+  - "cudaMemGetInfo does not account for reclaimable/swappable host DRAM pages on UMA; inspect /proc/meminfo (MemAvailable, SwapFree)."
+  - "Display Reserved Memory is dynamic as of Oct 2026 release (drops to 512 MB minimum when headless)."
+
+recovery_and_provisioning:
+  recovery_media_format: ".tar.gz archive (NOT an ISO)"
+  recovery_portal: "https://developer.nvidia.com/ (Founders Edition; no enterprise account required)"
+  usb_creation_scripts: ["CreateUSBKey.sh (Linux)", "CreateUSBKeyMacOS.sh (macOS)", "CreateUSBKey.cmd (Windows)"]
+  cloud_init_package: "nvidia-spark-cloud-init (included in October 2026 release and later)"
+  oemdata_volume_requirements:
+    filesystem: "FAT32 (vfat) or ISO 9660"
+    volume_label: "OEMDATA (exact uppercase, case-sensitive)"
+    required_files: ["meta-data", "user-data"]
+    optional_files: ["hook.sh", "debs/", "firmware/", "apt-repo.url", "apt-packages.txt", "lvfs-mirror.url"]
+    attachment_timing: "Must be attached BEFORE power-on; ignored silently if attached after boot begins."
+  firmware_update_mechanism: "fwupd / LVFS (fwupdmgr) and OEMDATA/local LVFS mirror (sync-pulp.py)"
+  nvme_sed_recovery: "TCG Storage PSID revert via sedutil-cli from Ubuntu ARM64 live USB (permanently erases SSD)"

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/JoshuaEatonCA-ATF/DAYSTROM-OS-Baseline/benchmarks/templates/baseline-benchmark-result.schema.json",
+  "title": "DAYSTROM OS Baseline Benchmark Result Schema",
+  "type": "object",
+  "required": ["schema_version", "baseline_version", "captured_utc", "host", "metrics"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "baseline_version": { "type": "string" },
+    "captured_utc": { "type": ["string", "null"] },
+    "host": {
+      "type": "object",
+      "required": ["os", "architecture", "kernel"],
+      "properties": {
+        "platform_profile": { "type": ["string", "null"] },
+        "os": { "type": ["string", "null"] },
+        "architecture": { "type": ["string", "null"] },
+        "kernel": { "type": ["string", "null"] },
+        "logical_cpus": { "type": ["integer", "null"] },
+        "gpu_model": { "type": ["string", "null"] },
+        "nvidia_driver_version": { "type": ["string", "null"] }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "boot_duration",
+        "idle_memory",
+        "idle_cpu_utilization",
+        "cpu_computational_throughput",
+        "memory_bandwidth",
+        "storage_throughput",
+        "network_throughput",
+        "gpu_utilization",
+        "gpu_memory_utilization",
+        "cuda_computational_performance",
+        "nccl_communication_performance",
+        "rdma_latency_and_bandwidth",
+        "power_consumption",
+        "thermal_behaviour",
+        "system_stability",
+        "recovery_behaviour",
+        "operating_system_overhead"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+name: Manual Upstream Metadata Check
+
+# Manually triggered workflow to verify reachability of official Ubuntu 24.04 LTS
+# and NVIDIA BaseOS/CUDA metadata endpoints and detect checksum drift.
+# Not executed on routine pushes to minimize CI overhead and external traffic.
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_nvidia:
+        description: "Also check NVIDIA BaseOS and CUDA InRelease endpoints"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  check-upstream:
+    name: Verify Upstream Ubuntu & NVIDIA Metadata
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch official upstream metadata
+        run: |
+          if [ "${{ inputs.include_nvidia }}" = "true" ]; then
+            bash scripts/fetch-upstream-metadata.sh --out-dir /tmp/upstream-check
+          else
+            bash scripts/fetch-upstream-metadata.sh --ubuntu-only --out-dir /tmp/upstream-check
+          fi
+          ls -la /tmp/upstream-check/ubuntu/
+          if [ -d /tmp/upstream-check/nvidia ]; then
+            ls -la /tmp/upstream-check/nvidia/
+          fi
+
+      - name: Compare Ubuntu 24.04.5 ISO SHA-256 against pinned manifests
+        run: |
+          AMD64_EXPECTED="$(jq -r '.artifacts[] | select(.name=="ubuntu-24.04.5-live-server-amd64.iso") | .checksum_value' manifests/amd64/ubuntu-24.04.5-amd64.json)"
+          ARM64_EXPECTED="$(jq -r '.artifacts[] | select(.name=="ubuntu-24.04.5-live-server-arm64.iso") | .checksum_value' manifests/arm64/ubuntu-24.04.5-arm64.json)"
+          grep -q "^${AMD64_EXPECTED} " /tmp/upstream-check/ubuntu/releases-amd64-SHA256SUMS
+          grep -q "^${ARM64_EXPECTED} " /tmp/upstream-check/ubuntu/cdimage-arm64-SHA256SUMS
+          echo "PASS: Official Canonical Ubuntu 24.04.5 LTS ISO SHA-256 digests match Baseline manifests."

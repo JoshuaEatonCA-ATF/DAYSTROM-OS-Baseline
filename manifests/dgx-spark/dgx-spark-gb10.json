@@ -1,0 +1,414 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_version": "0.0.1",
+  "manifest_id": "dgx-spark-gb10",
+  "platform": "NVIDIA DGX Spark Founders Edition (GB10 Grace Blackwell)",
+  "architecture": "arm64",
+  "ubuntu_base": "Ubuntu 24.04.5 LTS (Noble Numbat)",
+  "dgx_os_version": "7.6.0",
+  "retrieved_utc": "2026-12-16T15:24:00Z",
+  "notes": [
+    "Primary DAYSTROM OS Baseline reference hardware target.",
+    "Versions verified from official NVIDIA DGX Spark Release Notes (updated 2026-12-10), DGX OS 7 Release Notes (updated 2026-12-09), and live NVIDIA BaseOS / CUDA SBSA APT Packages metadata retrieved 2026-12-16.",
+    "These versions apply specifically to DGX Spark Founders Edition; OEM GB10 partner systems follow vendor-specific image and firmware release schedules.",
+    "Enterprise DGX OS 7 ARM64 ISO is NOT interchangeable with the DGX Spark Founders Edition .tar.gz recovery archive.",
+    "DGX Spark uses 4 KB Canonical NVIDIA kernel (linux-nvidia), Ubuntu Inbox OFED 50.0-2 (NO doca-ofed support), and does NOT use NVIDIA Fabric Manager or GPU passthrough virtualization.",
+    "Runtime hardware execution has NOT been performed during Phase 1 initialization; all GPU/firmware packages remain marked hardware_validation_pending or inspected."
+  ],
+  "upstream_repositories": [
+    {
+      "id": "ubuntu-ports-arm64",
+      "uri": "https://ports.ubuntu.com/ubuntu-ports/",
+      "suites": ["noble", "noble-updates", "noble-security"],
+      "components": ["main", "restricted", "universe", "multiverse"],
+      "verification_status": "inspected"
+    },
+    {
+      "id": "nvidia-baseos-arm64",
+      "uri": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "suites": ["noble", "noble-updates"],
+      "components": ["common", "dgx"],
+      "verification_status": "inspected"
+    },
+    {
+      "id": "nvidia-cuda-ubuntu2404-sbsa",
+      "uri": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "suites": ["/"],
+      "components": [],
+      "verification_status": "inspected"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "DGX Spark System Recovery Image (Founders Edition)",
+      "type": "recovery-tar-gz",
+      "source_url": "https://docs.nvidia.com/dgx/dgx-spark/system-recovery.html",
+      "checksum_algorithm": null,
+      "checksum_value": null,
+      "redistribution_allowed": false,
+      "verification_status": "documented",
+      "notes": "Proprietary NVIDIA recovery archive (.tar.gz) hosted on developer.nvidia.com (no enterprise account required for FE). Never committed to Git."
+    },
+    {
+      "name": "dgx-repo-files.tgz (ARM64)",
+      "type": "apt-repo-bootstrap-archive",
+      "source_url": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/dgx-repo-files.tgz",
+      "checksum_algorithm": "sha256",
+      "checksum_value": "7beadb92b384475e66b69bd498fad611b2ab968348c302dd68d1681c75d981a2",
+      "redistribution_allowed": false,
+      "verification_status": "inspected",
+      "notes": "Contains deb822 .sources, APT preferences, and official GPG keyrings; inspected 2026-12-16 and not redistributed."
+    }
+  ],
+  "firmware_versions": [
+    {
+      "component": "UEFI",
+      "version": "1.111.17",
+      "source": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "component": "Embedded Controller (EC)",
+      "version": "3.13.7",
+      "source": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "component": "USB Power Delivery (USB PD)",
+      "version": "0.5.25",
+      "source": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "component": "Trusted Platform Module (TPM)",
+      "version": "7.516.1",
+      "source": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "component": "System on Chip (SoC)",
+      "version": "2.158.15",
+      "source": "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html",
+      "verification_status": "hardware_validation_pending"
+    }
+  ],
+  "packages": [
+    {
+      "package_name": "dgx-release",
+      "package_version": "7.6.0",
+      "architecture": "all",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "fda5745b8eeeaab7115305b035d80915844e803b656c604e58ae43802130484a"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "linux-nvidia-hwe-24.04",
+      "package_version": "7.0.0-1019",
+      "architecture": "arm64",
+      "upstream_repository": "https://ports.ubuntu.com/ubuntu-ports/",
+      "source_revision": "DGX Spark Oct 2026 Release Notes",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-only",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["linux-tools-nvidia-hwe-24.04"],
+      "verification_status": "hardware_validation_pending",
+      "notes": "4 KB page-size Canonical NVIDIA kernel (DGX OS 7.6.0 ISO shipped 7.0.0-1018-nvidia; Spark OTA updated to 7.0.0-1019)."
+    },
+    {
+      "package_name": "nvidia-driver-pinning-580",
+      "package_version": "580-1ubuntu3",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "cae6dde8ce361fde9ffc1cdc921fd568d39588a755f061d0d565919fa9ef652a"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "nvidia-driver-580-open",
+      "package_version": "580.178.04-1ubuntu1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "5b9bf1c4f645664124f9d65f11aedd8678f97d55694a1c0e09a68271213d41e8"
+      },
+      "license": "Dual MIT/GPL-2.0 (kernel modules) AND NVIDIA Software License Agreement (userspace)",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["nvidia-driver-pinning-580", "nvidia-modprobe"],
+      "verification_status": "hardware_validation_pending",
+      "notes": "DGX Spark FE uses Canonical-signed R580 driver packages (580.178.04 per Dec 10, 2026 Spark Release Notes)."
+    },
+    {
+      "package_name": "cuda-toolkit-13-0",
+      "package_version": "13.0.3-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "2f2e428cc8c823d50568a8a0643814c2ab562199d431be9b96296182d704db0f"
+      },
+      "license": "NVIDIA CUDA Toolkit EULA",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["nvidia-driver-580-open"],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "tensorrt",
+      "package_version": "10.14.1.48-1+cuda13.0",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "936e2b1c900a755e24f2fb7ac9351c0063fdbedf1a06c38ff5584b7a024a8950"
+      },
+      "license": "Apache-2.0 (OSS) AND NVIDIA TensorRT SLA (Core)",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["cuda-toolkit-13-0"],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "libcudnn9-cuda-13",
+      "package_version": "9.24.0.43-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "15dd12ba83fc6a37200e0167e0314e385774eb063cad06e02a1249faa3be9d97"
+      },
+      "license": "NVIDIA cuDNN Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["cuda-toolkit-13-0"],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "libnccl2",
+      "package_version": "2.31.2-1+cuda13.3",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "dac879a667c0c8af71cd4e07722ede8c9cc523203a6327768c0dab4a1bc66697"
+      },
+      "license": "BSD-3-Clause",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "hardware_validation_pending",
+      "notes": "DGX OS 7.6.0 ships NCCL 2.31.2; Spark June 2026 release notes also highlight NCCL 2.30u1 3-node ring topology."
+    },
+    {
+      "package_name": "nvidia-container-toolkit",
+      "package_version": "1.20.0-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "59d7534f2a44a0c187aabb64a0ebb7d73790bc1998535fa4e5da825174968c0f"
+      },
+      "license": "Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["docker-ce"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "docker-ce",
+      "package_version": "5:29.6.2-1~ubuntu.24.04~noble",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "92f6e8a8282823f82a27daaf80f4fd2b254188b37233cf787c7f6379b6710153"
+      },
+      "license": "Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["containerd.io", "docker-ce-cli"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "datacenter-gpu-manager-4-cuda13",
+      "package_version": "1:4.6.1-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "628c0c0d6858409b49e8f77d49247a88c62abbb820922ac5db97eac9d39170cb"
+      },
+      "license": "Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "dgx-dashboard",
+      "package_version": "0.23.3",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "1c02b4d8f763cdfe4a19fcefaa20417b953dba7c060740037876e980ce4770f5"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "dgx-spark-ota-update-meta",
+      "package_version": "26.09.2",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "85cb997e30dd8e086ad12d248173ec8b0feb8ab6bb6daa17aced034a3cc54975"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["nvidia-spark-ota-check"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "dgx-spark-mlnx-hotplug",
+      "package_version": "26.01-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "2db1e87ba2d2e7a3dabf21d46ced3b37e9d38fda518438005805dbe04dfdcc01"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "nvidia-spark-mlnx-firmware-manager",
+      "package_version": "5.0.8-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "8d18daf0b40b5209aede72e4c57c16f7f45479fc2daa98efb876791b989df1fa"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["fwupd"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "nvidia-system-core",
+      "package_version": "2404.26.01-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "ff363e32d13769f27c9909811f1771107486b3ad1e2ce5a7fa51bc4d073795b6"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "nvidia-system-station",
+      "package_version": "2404.26.01-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "d6cf24484030c4de352fdbc5fa7ae578f4288a99ee0af774da41bbd803909094"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": ["nvidia-system-station-core", "nvidia-system-station-common"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "rdma-core",
+      "package_version": "50.0-2ubuntu0.2",
+      "architecture": "arm64",
+      "upstream_repository": "https://ports.ubuntu.com/ubuntu-ports/",
+      "source_revision": "Ubuntu 24.04 Inbox OFED 50.0-2",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-only OR BSD-2-Clause",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb10-dgx-spark"],
+      "dependencies": [],
+      "verification_status": "documented",
+      "notes": "DGX Spark uses Ubuntu Inbox OFED 50.0-2 for ConnectX-7; doca-ofed is explicitly unsupported."
+    },
+    {
+      "package_name": "nvidia-fabricmanager",
+      "package_version": "N/A (excluded on DGX Spark)",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": null,
+      "cryptographic_checksum": null,
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "incompatible_or_unverified",
+      "hardware_compatibility": ["dgx-a100", "dgx-h100", "dgx-h200", "dgx-b200", "dgx-b300"],
+      "dependencies": [],
+      "verification_status": "documented",
+      "notes": "NVIDIA DGX OS 7 documentation explicitly states: Do NOT install nvidia-fabricmanager on DGX Spark."
+    },
+    {
+      "package_name": "doca-bos8-latest-repo",
+      "package_version": "26.02-2",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "120de40bf0c9f5b33c9fd5e204b25e802a06ba6807bcf23c0245fd270b56d822"
+      },
+      "license": "NVIDIA DOCA EULA",
+      "installation_status": "incompatible_or_unverified",
+      "hardware_compatibility": ["gb300-dgx-station", "dgx-gb200", "dgx-gb300"],
+      "dependencies": [],
+      "verification_status": "inspected",
+      "notes": "Explicitly NOT supported on DGX Spark (Inbox OFED 50.0-2 only)."
+    }
+  ]
+}

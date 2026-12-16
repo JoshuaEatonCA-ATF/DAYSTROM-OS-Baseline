@@ -1,0 +1,41 @@
+#cloud-config
+# DAYSTROM OS Baseline — Example cloud-init user-data for Virtual Ubuntu 24.04.5 LTS (ARM64 / AMD64)
+#
+# Usage: Replace <REPLACE_WITH_YOUR_SSH_PUBLIC_KEY> before provisioning a local VM
+# (Multipass, QEMU/KVM, UTM, or Lima). Never commit real credentials or SSH private keys.
+
+hostname: daystrom-baseline-vm
+manage_etc_hosts: true
+timezone: UTC
+
+users:
+  - name: daystrom-dev
+    groups: [adm, sudo]
+    shell: /bin/bash
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+    lock_passwd: true
+    ssh_authorized_keys:
+      - "ssh-ed25519 AAAA...REPLACE_WITH_YOUR_SSH_PUBLIC_KEY... user@host"
+
+package_update: true
+package_upgrade: false
+
+packages:
+  - ca-certificates
+  - curl
+  - git
+  - gnupg
+  - jq
+  - shellcheck
+  - yamllint
+  - python3
+  - python3-yaml
+  - build-essential
+  - cmake
+  - ninja-build
+  - sysstat
+
+ssh_pwauth: false
+disable_root: true
+
+final_message: "DAYSTROM OS Baseline virtual Ubuntu 24.04 LTS reference instance ready after $UPTIME seconds."

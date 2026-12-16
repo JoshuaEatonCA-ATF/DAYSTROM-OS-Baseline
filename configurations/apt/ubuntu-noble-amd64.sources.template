@@ -1,0 +1,15 @@
+# Reference deb822 APT source for unmodified Ubuntu 24.04 LTS (Noble Numbat) — AMD64
+# Target path on Ubuntu 24.04: /etc/apt/sources.list.d/ubuntu.sources
+# Preserve Canonical default GPG keyring verification.
+
+Types: deb deb-src
+URIs: https://archive.ubuntu.com/ubuntu/
+Suites: noble noble-updates noble-backports
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+Types: deb deb-src
+URIs: https://security.ubuntu.com/ubuntu/
+Suites: noble-security
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
