@@ -1,0 +1,113 @@
+# Third-Party Open-Source Upstream Component References
+# Retrieval Date (UTC): 2026-12-16
+# Policy: Distinguish strictly between platform-default, officially-supported-optional,
+#         and future DAYSTROM candidate components (not installed in pristine Baseline).
+
+retrieval_date_utc: "2026-12-16"
+
+components:
+  - id: rdma-core
+    name: "rdma-core (Linux RDMA Userspace)"
+    upstream_repo: "https://github.com/linux-rdma/rdma-core"
+    ubuntu_24_04_package: "rdma-core"
+    observed_version: "50.0-2ubuntu0.2"
+    license: "GPL-2.0-only OR BSD-2-Clause"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "platform_default"
+    verification_status: "inspected"
+
+  - id: openucx
+    name: "Unified Communication X (UCX)"
+    upstream_repo: "https://github.com/openucx/ucx"
+    ubuntu_24_04_package: "libucx0"
+    observed_version: "1.16.0+ds-5ubuntu1"
+    license: "BSD-3-Clause"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "officially_supported_optional"
+    verification_status: "inspected"
+
+  - id: openmpi
+    name: "Open MPI"
+    upstream_repo: "https://github.com/open-mpi/ompi"
+    ubuntu_24_04_package: "openmpi-bin"
+    observed_version: "4.1.6-7ubuntu2"
+    license: "BSD-3-Clause"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "officially_supported_optional"
+    verification_status: "inspected"
+
+  - id: docker-ce
+    name: "Docker Engine (CE)"
+    upstream_repo: "https://github.com/moby/moby"
+    distribution_source: "NVIDIA BaseOS repo (docker-ce) / Docker official repo / Ubuntu docker.io"
+    observed_version_nvidia_baseos: "5:29.6.2-1~ubuntu.24.04~noble"
+    observed_version_ubuntu_archive: "29.1.3-0ubuntu3~24.04.2 (docker.io)"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "platform_default"
+    notes: "NVIDIA explicitly warns NOT to install Docker as a Snap on DGX OS due to nvidia-container-toolkit conflicts."
+    verification_status: "inspected"
+
+  - id: containerd
+    name: "containerd"
+    upstream_repo: "https://github.com/containerd/containerd"
+    observed_version_nvidia_baseos: "2.2.5-1~ubuntu.24.04~noble"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "platform_default"
+    verification_status: "inspected"
+
+  - id: prometheus
+    name: "Prometheus"
+    upstream_repo: "https://github.com/prometheus/prometheus"
+    ubuntu_24_04_package: "prometheus"
+    observed_version: "2.45.3+ds-2ubuntu0.3"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "daystrom_future_candidate"
+    notes: "Optional monitoring stack for future DAYSTROM observability; NOT installed in pristine Ubuntu/DGX baseline."
+    verification_status: "inspected"
+
+  - id: prometheus-node-exporter
+    name: "Prometheus Node Exporter"
+    upstream_repo: "https://github.com/prometheus/node_exporter"
+    ubuntu_24_04_package: "prometheus-node-exporter"
+    observed_version: "1.7.0-1ubuntu0.3"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "daystrom_future_candidate"
+    verification_status: "inspected"
+
+  - id: opentelemetry-collector
+    name: "OpenTelemetry Collector"
+    upstream_repo: "https://github.com/open-telemetry/opentelemetry-collector-releases"
+    ubuntu_24_04_package: "Not packaged in Ubuntu 24.04 standard archive; official upstream .deb/tarball"
+    observed_version: "upstream-tracked (not pinned in Baseline v0.0.1)"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "daystrom_future_candidate"
+    notes: "Documented for future DAYSTROM distributed telemetry; excluded from pristine upstream OS baseline."
+    verification_status: "documented"
+
+  - id: fwupd
+    name: "fwupd / Linux Vendor Firmware Service (LVFS)"
+    upstream_repo: "https://github.com/fwupd/fwupd"
+    lvfs_url: "https://fwupd.org/"
+    ubuntu_24_04_package: "fwupd"
+    observed_version: "2.0.20-1ubuntu2~24.04.2"
+    license: "LGPL-2.1-or-later"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "platform_default"
+    notes: "Primary firmware delivery mechanism on DGX Spark Founders Edition (including local LVFS mirror via sync-pulp.py)."
+    verification_status: "inspected"
+
+  - id: cloud-init
+    name: "cloud-init"
+    upstream_repo: "https://github.com/canonical/cloud-init"
+    ubuntu_24_04_package: "cloud-init"
+    observed_version_iso_24_04_5: "26.1-0ubuntu1~24.04.1"
+    observed_version_cloudimg_20261215: "26.2-0ubuntu1~24.04.3"
+    license: "GPL-3.0-only OR Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    baseline_classification: "platform_default"
+    verification_status: "inspected"

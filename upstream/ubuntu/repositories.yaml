@@ -1,0 +1,63 @@
+# Official Ubuntu 24.04 LTS (Noble Numbat) Upstream Repositories
+# Retrieval Date (UTC): 2026-12-16
+# Verification Method: Directly inspected via HTTPS InRelease and release indices
+
+distribution:
+  name: Ubuntu
+  version: "24.04 LTS"
+  latest_point_release: "24.04.5 LTS"
+  codename: noble
+  support_lifespan:
+    standard_security_end: "2029-05-31"
+    ubuntu_pro_end: "2034-05-31"
+    legacy_addon_end: "2036-05-31"
+  release_notes_url: "https://documentation.ubuntu.com/release-notes/24.04/"
+  sources_format: "deb822 (/etc/apt/sources.list.d/ubuntu.sources)"
+  apt_signing_requirements: "RSA >= 2048-bit, Ed25519, or Ed448"
+
+apt_repositories:
+  - id: ubuntu-archive-amd64
+    name: "Ubuntu Main Archive (AMD64)"
+    uri: "https://archive.ubuntu.com/ubuntu/"
+    security_uri: "https://security.ubuntu.com/ubuntu/"
+    architectures: ["amd64"]
+    suites: ["noble", "noble-updates", "noble-backports", "noble-security"]
+    components: ["main", "restricted", "universe", "multiverse"]
+    signing_keyring: "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    last_verified_utc: "2026-12-16T15:23:00Z"
+    observed_inrelease_date: "Wed, 16 Dec 2026 05:29:26 UTC"
+    verification_status: inspected
+
+  - id: ubuntu-ports-arm64
+    name: "Ubuntu Ports Archive (ARM64)"
+    uri: "https://ports.ubuntu.com/ubuntu-ports/"
+    security_uri: "https://ports.ubuntu.com/ubuntu-ports/"
+    architectures: ["arm64"]
+    suites: ["noble", "noble-updates", "noble-backports", "noble-security"]
+    components: ["main", "restricted", "universe", "multiverse"]
+    signing_keyring: "/usr/share/keyrings/ubuntu-archive-keyring.gpg"
+    last_verified_utc: "2026-12-16T15:23:00Z"
+    observed_inrelease_date: "Wed, 16 Dec 2026 05:29:26 UTC"
+    verification_status: inspected
+
+image_portals:
+  - id: ubuntu-releases-amd64
+    url: "https://releases.ubuntu.com/24.04/"
+    scope: "Official AMD64 Desktop, Live Server, Netboot, and WSL release images"
+    checksum_index: "https://releases.ubuntu.com/24.04/SHA256SUMS"
+    signature_file: "https://releases.ubuntu.com/24.04/SHA256SUMS.gpg"
+    verification_status: inspected
+
+  - id: ubuntu-cdimage-arm64
+    url: "https://cdimage.ubuntu.com/releases/24.04/release/"
+    scope: "Official ARM64 (and non-AMD64) Live Server, Largemem, Desktop, Preinstalled, and Netboot images"
+    checksum_index: "https://cdimage.ubuntu.com/releases/24.04/release/SHA256SUMS"
+    signature_file: "https://cdimage.ubuntu.com/releases/24.04/release/SHA256SUMS.gpg"
+    verification_status: inspected
+
+  - id: ubuntu-cloud-images-noble
+    url: "https://cloud-images.ubuntu.com/noble/current/"
+    scope: "Official Noble Numbat daily cloud images (QCOW2, tar.gz, OVA, VHD, LXD) for AMD64 and ARM64"
+    checksum_index: "https://cloud-images.ubuntu.com/noble/current/SHA256SUMS"
+    signature_file: "https://cloud-images.ubuntu.com/noble/current/SHA256SUMS.gpg"
+    verification_status: inspected

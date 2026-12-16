@@ -1,0 +1,81 @@
+# Linux Kernel Source and Platform Kernel Matrix for Ubuntu 24.04 LTS & NVIDIA DGX OS 7
+# Retrieval Date (UTC): 2026-12-16
+# Policy: Baseline preserves unmodified upstream Canonical/NVIDIA kernels; zero kernel patches permitted in Phase 1.
+
+upstream_mainline:
+  project: "Linux Kernel"
+  official_git: "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git"
+  stable_git: "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git"
+  license: "GPL-2.0-only WITH Linux-syscall-note"
+
+ubuntu_kernel_sources:
+  - id: ubuntu-noble-ga
+    package_meta: "linux-generic"
+    source_package: "linux"
+    git_repository: "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble"
+    branch_series: "6.8 LTS (Ubuntu Noble GA)"
+    page_size: "4 KB"
+    architectures: ["amd64", "arm64"]
+    observed_versions:
+      ubuntu_24_04_5_iso: "6.8.0-139.139"
+      ubuntu_noble_updates_apt_amd64: "6.8.0-149.149"
+      ubuntu_noble_cloudimg_20261215: "6.8.0-155.155 (linux-image-virtual)"
+      dgx_os_7_6_0_x86_64: "6.8.0-138-generic"
+    target_platforms:
+      - "Generic AMD64 servers and workstations"
+      - "Generic ARM64 servers and virtual machines"
+      - "NVIDIA DGX x86_64 systems (DGX A100/H100/H200/B200/B300, DGX Station A100)"
+    verification_status: "inspected"
+
+  - id: ubuntu-noble-hwe
+    package_meta: "linux-generic-hwe-24.04"
+    source_package: "linux-hwe-7.0"
+    git_repository: "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble"
+    branch_series: "7.0 HWE (Ubuntu 24.04.5 HWE stack)"
+    page_size: "4 KB"
+    architectures: ["amd64", "arm64"]
+    observed_versions:
+      ubuntu_noble_updates_apt_amd64: "7.0.0-43.43~24.04.1"
+    target_platforms:
+      - "Ubuntu 24.04.5 Desktop and newer hardware enablement targets"
+    verification_status: "inspected"
+
+  - id: ubuntu-nvidia-4k-spark
+    package_meta: "linux-nvidia-hwe-24.04"
+    tools_package: "linux-tools-nvidia-hwe-24.04"
+    source_package: "linux-nvidia"
+    git_repository: "https://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-nvidia/+git/noble"
+    branch_series: "Canonical NVIDIA ARM64 Kernel (4 KB page size)"
+    page_size: "4 KB"
+    architectures: ["arm64"]
+    observed_versions:
+      dgx_os_7_6_0_iso: "7.0.0-1018-nvidia"
+      dgx_spark_fe_oct2026_ota: "7.0.0-1019"
+    key_capabilities:
+      - "Large page frame number maps (pfnmap)"
+      - "Splitting Extended GPU Memory (EGM) into 1 GB chunks"
+      - "Memory System Resource Partitioning and Monitoring (MPAM)"
+      - "GB10 Unified Memory Architecture (UMA) enablement"
+    target_platforms:
+      - "NVIDIA DGX Spark Founders Edition (GB10)"
+      - "OEM GB10 systems (subject to OEM kernel release cadence)"
+    verification_status: "documented"
+    hardware_validation_note: "Physical GB10 hardware required for runtime kernel verification."
+
+  - id: ubuntu-nvidia-64k-grace
+    package_meta: "linux-nvidia-64k-hwe-24.04"
+    tools_package: "linux-tools-nvidia-64k-hwe-24.04"
+    source_package: "linux-nvidia"
+    git_repository: "https://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-nvidia/+git/noble"
+    branch_series: "Canonical NVIDIA ARM64 Kernel (64 KB page size)"
+    page_size: "64 KB"
+    architectures: ["arm64"]
+    observed_versions:
+      dgx_os_7_6_0_iso: "7.0.0-1018-nvidia-64k"
+      dgx_station_gb300_dev_guide: "6.17 (with NVIDIA platform patches; aligns with HWE cadence)"
+    target_platforms:
+      - "NVIDIA DGX GB200"
+      - "NVIDIA DGX GB300"
+      - "NVIDIA DGX Station (GB300 Grace Blackwell Ultra)"
+    verification_status: "documented"
+    hardware_validation_note: "64 KB page size kernel; do NOT conflate with DGX Spark 4 KB kernel."

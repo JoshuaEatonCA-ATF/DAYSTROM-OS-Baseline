@@ -1,0 +1,134 @@
+# Core Operating System Package Catalogue — Ubuntu 24.04.5 LTS (Noble Numbat)
+# Retrieval Date (UTC): 2026-12-16
+# Classifications:
+#   - platform_default: Included in the original Ubuntu 24.04 / NVIDIA DGX OS 7 platform
+#   - officially_supported_optional: Officially supported via Ubuntu/NVIDIA repos, not installed by default
+#   - daystrom_future_candidate: Optional candidate for future DAYSTROM phases (excluded from pristine baseline)
+#   - incompatible_or_unverified: Incompatible or unverified on specific target platforms
+
+category: core
+retrieval_date_utc: "2026-12-16"
+
+packages:
+  - name: "linux-generic"
+    component: "Linux Kernel (GA 6.8)"
+    observed_version: "6.8.0-139.139 (ISO 24.04.5) / 6.8.0-149.149 (noble-updates)"
+    upstream_repo: "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble"
+    license: "GPL-2.0-only"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    platforms: ["ubuntu-amd64", "ubuntu-arm64", "dgx-x86_64"]
+    verification_status: "inspected"
+
+  - name: "linux-nvidia-hwe-24.04"
+    component: "Canonical NVIDIA ARM64 Kernel (4 KB page size)"
+    observed_version: "7.0.0-1018-nvidia (DGX OS 7.6.0) / 7.0.0-1019 (Spark Oct 2026 OTA)"
+    upstream_repo: "https://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-nvidia/+git/noble"
+    license: "GPL-2.0-only"
+    architectures: ["arm64"]
+    classification: "platform_default"
+    platforms: ["dgx-spark"]
+    verification_status: "hardware_validation_pending"
+
+  - name: "linux-nvidia-64k-hwe-24.04"
+    component: "Canonical NVIDIA ARM64 Kernel (64 KB page size)"
+    observed_version: "7.0.0-1018-nvidia-64k (DGX OS 7.6.0)"
+    upstream_repo: "https://git.launchpad.net/~canonical-kernel/ubuntu/+source/linux-nvidia/+git/noble"
+    license: "GPL-2.0-only"
+    architectures: ["arm64"]
+    classification: "platform_default"
+    platforms: ["dgx-station-gb300", "dgx-gb200", "dgx-gb300"]
+    notes: "Incompatible with DGX Spark (which requires 4 KB linux-nvidia)."
+    verification_status: "hardware_validation_pending"
+
+  - name: "coreutils"
+    component: "GNU Core Utilities"
+    observed_version: "9.4-3ubuntu6.3"
+    upstream_repo: "https://git.savannah.gnu.org/git/coreutils.git"
+    license: "GPL-3.0-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "systemd"
+    component: "systemd Init & Service Manager"
+    observed_version: "255.4-1ubuntu8.17 (ISO) / 255.4-1ubuntu8.18 (host) / 255.4-1ubuntu8.19 (cloudimg)"
+    upstream_repo: "https://github.com/systemd/systemd"
+    license: "LGPL-2.1-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "libc6"
+    component: "GNU C Library (glibc)"
+    observed_version: "2.39-0ubuntu8.8 (ISO) / 2.39-0ubuntu8.12 (host) / 2.39-0ubuntu8.13 (cloudimg)"
+    upstream_repo: "https://sourceware.org/git/glibc.git"
+    license: "LGPL-2.1-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "apt"
+    component: "Advanced Package Tool (APT)"
+    observed_version: "2.8.3 (ISO) / 2.8.4ubuntu0.1 (updates)"
+    upstream_repo: "https://salsa.debian.org/apt-team/apt"
+    license: "GPL-2.0-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "dpkg"
+    component: "Debian Package Manager (dpkg)"
+    observed_version: "1.22.6ubuntu6.6"
+    upstream_repo: "https://git.dpkg.org/git/dpkg/dpkg.git"
+    license: "GPL-2.0-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "grub-efi-amd64 / grub-efi-arm64"
+    component: "GRUB2 UEFI Bootloader"
+    observed_version: "2.12-1ubuntu7.3"
+    upstream_repo: "https://git.savannah.gnu.org/git/grub.git"
+    license: "GPL-3.0-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    notes: "Baseline does not modify bootloader configurations or branding."
+    verification_status: "inspected"
+
+  - name: "cloud-init"
+    component: "cloud-init Instance Provisioning"
+    observed_version: "26.1-0ubuntu1~24.04.1 (ISO) / 26.2-0ubuntu1~24.04.3 (cloudimg)"
+    upstream_repo: "https://github.com/canonical/cloud-init"
+    license: "GPL-3.0-only OR Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    notes: "On DGX Spark FE, paired with nvidia-spark-cloud-init (Oct 2026 release+) using FAT32 OEMDATA volume."
+    verification_status: "inspected"
+
+  - name: "e2fsprogs / xfsprogs / btrfs-progs"
+    component: "Linux Filesystem Utilities"
+    observed_version: "e2fsprogs 1.47.0-2.4~exp1ubuntu4.1 | xfsprogs 6.6.0-1ubuntu2.1 | btrfs-progs 6.6.3-1.1build2"
+    upstream_repo: "https://archive.ubuntu.com/ubuntu/"
+    license: "GPL-2.0-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "inspected"
+
+  - name: "iproute2 / netplan.io"
+    component: "Linux Networking Infrastructure & Netplan"
+    observed_version: "iproute2 6.1.0-1ubuntu6.4 | netplan.io 1.1.2-8ubuntu1~24.04.3"
+    upstream_repo: "https://github.com/canonical/netplan"
+    license: "GPL-2.0-only / GPL-3.0-only"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "inspected"
+
+  - name: "fwupd"
+    component: "Linux Vendor Firmware Service Daemon"
+    observed_version: "2.0.20-1ubuntu2~24.04.2"
+    upstream_repo: "https://github.com/fwupd/fwupd"
+    license: "LGPL-2.1-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "inspected"

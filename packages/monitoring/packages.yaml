@@ -1,0 +1,54 @@
+# System Monitoring, Telemetry, and Observability Package Catalogue
+# Retrieval Date (UTC): 2026-12-16
+
+category: monitoring
+retrieval_date_utc: "2026-12-16"
+
+packages:
+  - name: "systemd-journald (part of systemd)"
+    component: "System Logging Infrastructure"
+    observed_version: "255.4-1ubuntu8.17+"
+    upstream_repo: "https://github.com/systemd/systemd"
+    license: "LGPL-2.1-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "lm-sensors / sysstat"
+    component: "Linux Hardware Monitoring & Performance Statistics (hwmon / thermal_zone)"
+    observed_version: "lm-sensors 1:3.6.0-9build1 | sysstat 12.6.1-2"
+    upstream_repo: "https://github.com/lm-sensors/lm-sensors"
+    license: "GPL-2.0-or-later"
+    architectures: ["amd64", "arm64"]
+    classification: "officially_supported_optional"
+    notes: "DGX Spark exposes 7 SoC thermal zones under /sys/class/thermal/thermal_zone* (TSOC, TS0E, TS0P, TS1E, TS1P, TGPU, TUNC) and fan speeds via /sys/class/hwmon/."
+    verification_status: "inspected"
+
+  - name: "datacenter-gpu-manager-4-cuda13 / nvidia-dgx-telemetry"
+    component: "NVIDIA GPU Telemetry Interfaces (DCGM / NVML / DGX Telemetry)"
+    observed_version: "DCGM 1:4.6.1-1 (ISO 7.6.0) / 1:4.8.0-2 | nvidia-dgx-telemetry 4.11"
+    upstream_repo: "https://github.com/NVIDIA/DCGM"
+    license: "Apache-2.0 (DCGM); NVIDIA SLA (nvidia-dgx-telemetry)"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    verification_status: "hardware_validation_pending"
+
+  - name: "prometheus / prometheus-node-exporter"
+    component: "Prometheus Metrics Server & Node Exporter"
+    observed_version: "prometheus 2.45.3+ds-2ubuntu0.3 | prometheus-node-exporter 1.7.0-1ubuntu0.3"
+    upstream_repo: "https://github.com/prometheus/prometheus"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "daystrom_future_candidate"
+    notes: "Future DAYSTROM observability candidate; NOT installed in pristine upstream Ubuntu or DGX OS baseline."
+    verification_status: "inspected"
+
+  - name: "opentelemetry-collector"
+    component: "OpenTelemetry Collector"
+    observed_version: "upstream-release (not in Ubuntu 24.04 APT archive)"
+    upstream_repo: "https://github.com/open-telemetry/opentelemetry-collector"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "daystrom_future_candidate"
+    notes: "Future DAYSTROM distributed telemetry candidate; NOT installed in pristine upstream Ubuntu or DGX OS baseline."
+    verification_status: "documented"

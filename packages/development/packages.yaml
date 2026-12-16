@@ -1,0 +1,91 @@
+# Development Environment Package Catalogue — Ubuntu 24.04.5 LTS
+# Retrieval Date (UTC): 2026-12-16
+
+category: development
+retrieval_date_utc: "2026-12-16"
+
+packages:
+  - name: "build-essential / gcc / g++"
+    component: "GNU Compiler Collection (GCC)"
+    observed_version: "gcc/g++ metapackage 4:13.2.0-7ubuntu1 (Ubuntu 24.04 default; GCC 14 also available as gcc-14)"
+    upstream_repo: "https://gcc.gnu.org/git/gcc.git"
+    license: "GPL-3.0-or-later WITH GCC-exception-3.1"
+    architectures: ["amd64", "arm64"]
+    classification: "officially_supported_optional"
+    notes: "Included in nvidia-system-extra on DGX OS; Ubuntu 24.04 builds packages with -D_FORTIFY_SOURCE=3 and arm64 -mbranch-protection=standard."
+    verification_status: "installed_verified"
+
+  - name: "clang / llvm"
+    component: "LLVM and Clang Toolchain"
+    observed_version: "1:18.0-59~exp2 (LLVM/Clang 18)"
+    upstream_repo: "https://github.com/llvm/llvm-project"
+    license: "Apache-2.0 WITH LLVM-exception"
+    architectures: ["amd64", "arm64"]
+    classification: "officially_supported_optional"
+    verification_status: "installed_verified"
+
+  - name: "cmake"
+    component: "CMake Build System"
+    observed_version: "3.28.3-1build7"
+    upstream_repo: "https://gitlab.kitware.com/cmake/cmake"
+    license: "BSD-3-Clause"
+    architectures: ["amd64", "arm64"]
+    classification: "officially_supported_optional"
+    verification_status: "installed_verified"
+
+  - name: "ninja-build"
+    component: "Ninja Build System"
+    observed_version: "1.11.1-2"
+    upstream_repo: "https://github.com/ninja-build/ninja"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "officially_supported_optional"
+    verification_status: "installed_verified"
+
+  - name: "python3"
+    component: "Python 3 Runtime"
+    observed_version: "3.12.3-0ubuntu2.1"
+    upstream_repo: "https://github.com/python/cpython"
+    license: "PSF-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "installed_verified"
+
+  - name: "rustc / cargo"
+    component: "Rust Toolchain"
+    observed_version: "1.75.0+dfsg0ubuntu1-0ubuntu7.4 (Ubuntu 24.04 archive)"
+    upstream_repo: "https://github.com/rust-lang/rust"
+    license: "MIT OR Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "daystrom_future_candidate"
+    notes: "Documented for future DAYSTROM systems engineering; not installed in pristine Ubuntu/DGX baseline."
+    verification_status: "inspected"
+
+  - name: "golang-go"
+    component: "Go Toolchain"
+    observed_version: "2:1.22~2build1 (Ubuntu 24.04 archive)"
+    upstream_repo: "https://go.googlesource.com/go"
+    license: "BSD-3-Clause"
+    architectures: ["amd64", "arm64"]
+    classification: "daystrom_future_candidate"
+    notes: "Documented for future DAYSTROM tooling/orchestration; not installed in pristine Ubuntu/DGX baseline."
+    verification_status: "inspected"
+
+  - name: "git"
+    component: "Git Distributed Version Control"
+    observed_version: "1:2.43.0-1ubuntu7.3 (Ubuntu 24.04.5 official archive)"
+    upstream_repo: "https://github.com/git/git"
+    license: "GPL-2.0-only"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    verification_status: "inspected"
+
+  - name: "docker-ce / containerd.io"
+    component: "Docker Engine & containerd Runtime"
+    observed_version: "docker-ce 5:29.6.2-1~ubuntu.24.04~noble | containerd.io 2.2.5-1~ubuntu.24.04~noble (NVIDIA BaseOS)"
+    upstream_repo: "https://github.com/moby/moby"
+    license: "Apache-2.0"
+    architectures: ["amd64", "arm64"]
+    classification: "platform_default"
+    notes: "On DGX OS, install docker-ce via NVIDIA BaseOS/Docker APT, NEVER via Snap."
+    verification_status: "inspected"

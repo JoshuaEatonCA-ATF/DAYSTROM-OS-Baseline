@@ -1,0 +1,76 @@
+# Distributed Computing and High-Speed Networking Package Catalogue
+# Retrieval Date (UTC): 2026-12-16
+# Critical Platform Rule: DGX Spark uses Inbox OFED 50.0-2 (NO doca-ofed support).
+#                         DGX GB200/GB300, DGX Station GB300, and Enterprise DGX use DOCA-OFED.
+
+category: networking
+retrieval_date_utc: "2026-12-16"
+
+packages:
+  - name: "rdma-core"
+    component: "Linux RDMA Core Userspace Libraries & Daemons (ibverbs, rdmacm)"
+    observed_version: "50.0-2ubuntu0.2 (Ubuntu 24.04 Inbox OFED 50.0-2)"
+    upstream_repo: "https://github.com/linux-rdma/rdma-core"
+    license: "GPL-2.0-only OR BSD-2-Clause"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    platforms: ["dgx-spark", "ubuntu-arm64", "ubuntu-amd64"]
+    verification_status: "inspected"
+
+  - name: "ibverbs-utils / infiniband-diags / perftest"
+    component: "InfiniBand & RoCE RDMA Diagnostic and Benchmark Utilities"
+    observed_version: "50.0-2ubuntu0.2 (rdma-core suite)"
+    upstream_repo: "https://github.com/linux-rdma/rdma-core"
+    license: "GPL-2.0-only OR BSD-2-Clause"
+    architectures: ["arm64", "amd64"]
+    classification: "officially_supported_optional"
+    verification_status: "documented"
+
+  - name: "libucx0 / ucx-utils"
+    component: "Unified Communication X (UCX)"
+    observed_version: "1.16.0+ds-5ubuntu1 (Ubuntu 24.04 archive)"
+    upstream_repo: "https://github.com/openucx/ucx"
+    license: "BSD-3-Clause"
+    architectures: ["arm64", "amd64"]
+    classification: "officially_supported_optional"
+    verification_status: "inspected"
+
+  - name: "openmpi-bin / libopenmpi-dev"
+    component: "Open MPI"
+    observed_version: "4.1.6-7ubuntu2 (Ubuntu 24.04 archive)"
+    upstream_repo: "https://github.com/open-mpi/ompi"
+    license: "BSD-3-Clause"
+    architectures: ["arm64", "amd64"]
+    classification: "officially_supported_optional"
+    verification_status: "inspected"
+
+  - name: "dgx-spark-mlnx-hotplug"
+    component: "NVIDIA ConnectX-7 Hot-Plug Power Management (DGX Spark)"
+    observed_version: "26.01-1 (ARM64 BaseOS noble-updates)"
+    upstream_repo: "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/"
+    license: "NVIDIA Software License Agreement (Proprietary)"
+    architectures: ["arm64"]
+    classification: "platform_default"
+    platforms: ["dgx-spark"]
+    notes: "Saves up to 18W when ConnectX-7 QSFP ports are idle (introduced Jan 2026 release)."
+    verification_status: "inspected"
+
+  - name: "doca-bos8-latest-repo / nvidia-system-mlnx-drivers"
+    component: "NVIDIA DOCA Host / DOCA-OFED"
+    observed_version: "doca-bos8-latest-repo 26.02-2 | DOCA 3.2.3 LTS (ISO 7.6.0) / 3.6.1-016000 (Dec 2026 repo)"
+    upstream_repo: "https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/"
+    license: "NVIDIA DOCA End User License Agreement (Proprietary + OSS components)"
+    architectures: ["arm64", "amd64"]
+    classification: "incompatible_or_unverified"
+    platforms: ["dgx-station-gb300", "dgx-gb200", "dgx-gb300", "dgx-b200", "dgx-b300", "dgx-h100", "dgx-h200", "dgx-a100"]
+    notes: "EXPLICITLY UNSUPPORTED on DGX Spark (uses Inbox OFED 50.0-2) and not required on DGX Station A100/A800. Required on DGX Station GB300 (ConnectX-8) and datacenter DGX."
+    verification_status: "inspected"
+
+  - name: "gdrcopy / nvidia-peermem-loader"
+    component: "GPUDirect RDMA Memory Copy & Peer Memory Loader"
+    observed_version: "gdrcopy 2.6-1 (ISO 7.6.0) / 2.7 (Dec 2026) | nvidia-peermem-loader 25.03-1"
+    upstream_repo: "https://github.com/NVIDIA/gdrcopy"
+    license: "MIT (gdrcopy); NVIDIA SLA (loader)"
+    architectures: ["arm64", "amd64"]
+    classification: "officially_supported_optional"
+    verification_status: "inspected"

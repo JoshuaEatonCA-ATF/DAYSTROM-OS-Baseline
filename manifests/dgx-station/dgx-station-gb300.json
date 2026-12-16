@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_version": "0.0.1",
+  "manifest_id": "dgx-station-gb300",
+  "platform": "NVIDIA DGX Station (GB300 Grace Blackwell Ultra)",
+  "architecture": "arm64",
+  "ubuntu_base": "Ubuntu 24.04 LTS (Ubuntu with NVIDIA AI Developer Tools)",
+  "dgx_os_version": "7.6.0-aligned",
+  "retrieved_utc": "2026-12-16T15:24:00Z",
+  "notes": [
+    "Covers the ARM64 NVIDIA DGX Station built on the GB300 Grace Blackwell Ultra Desktop Superchip (72-core Grace Neoverse V2 CPU, 496 GB LPDDR5X ECC + 252 GB HBM3e ECC, ConnectX-8 800 Gb/s).",
+    "Do NOT conflate with legacy x86_64 DGX Station A100/A800 (which runs x86_64 6.8 generic kernel without DOCA-OFED) or EOL DGX Station V100.",
+    "DGX Station GB300 uses 64 KB page-size NVIDIA ARM64 kernel (linux-nvidia-64k) and DOCA-OFED for ConnectX-8 networking.",
+    "OEM recovery images and BMC Redfish firmware capsules are vendor-supplied and NOT redistributed here.",
+    "All runtime hardware behavior is marked hardware_validation_pending until physical GB300 hardware is available."
+  ],
+  "upstream_repositories": [
+    {
+      "id": "ubuntu-ports-arm64",
+      "uri": "https://ports.ubuntu.com/ubuntu-ports/",
+      "suites": ["noble", "noble-updates", "noble-security"],
+      "components": ["main", "restricted", "universe", "multiverse"],
+      "verification_status": "inspected"
+    },
+    {
+      "id": "nvidia-baseos-arm64",
+      "uri": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "suites": ["noble", "noble-updates"],
+      "components": ["common", "dgx"],
+      "verification_status": "inspected"
+    },
+    {
+      "id": "nvidia-cuda-ubuntu2404-sbsa",
+      "uri": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "suites": ["/"],
+      "components": [],
+      "verification_status": "inspected"
+    },
+    {
+      "id": "nvidia-doca-bos8-arm64",
+      "uri": "https://linux.mellanox.com/public/repo/doca/baseos8-latest/ubuntu24.04/arm64-sbsa/",
+      "suites": ["/"],
+      "components": [],
+      "verification_status": "inspected"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "DGX Station GB300 OEM Recovery Image",
+      "type": "oem-recovery-image",
+      "source_url": "https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/porting/software-requirements.html",
+      "checksum_algorithm": null,
+      "checksum_value": null,
+      "redistribution_allowed": false,
+      "verification_status": "documented",
+      "notes": "Distributed via respective OEM repositories; bootable via USB or BMC virtual media."
+    }
+  ],
+  "packages": [
+    {
+      "package_name": "linux-nvidia-64k-hwe-24.04",
+      "package_version": "7.0.0-1018-nvidia-64k (DGX OS 7.6.0) / 6.17+ (DGX Station Dev Guide)",
+      "architecture": "arm64",
+      "upstream_repository": "https://ports.ubuntu.com/ubuntu-ports/",
+      "source_revision": "DGX OS 7.6.0 / DGX Station Dev Guide (2026-11-16)",
+      "cryptographic_checksum": null,
+      "license": "GPL-2.0-only",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station", "dgx-gb300", "dgx-gb200"],
+      "dependencies": ["linux-tools-nvidia-64k-hwe-24.04"],
+      "verification_status": "hardware_validation_pending",
+      "notes": "64 KB page-size kernel required for Grace Blackwell Ultra platforms."
+    },
+    {
+      "package_name": "nvidia-driver-580-open",
+      "package_version": "580.178.04-1ubuntu1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "5b9bf1c4f645664124f9d65f11aedd8678f97d55694a1c0e09a68271213d41e8"
+      },
+      "license": "Dual MIT/GPL-2.0 (kernel modules) AND NVIDIA Software License Agreement (userspace)",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station", "dgx-gb300"],
+      "dependencies": ["nvidia-driver-pinning-580", "nvidia-modprobe"],
+      "verification_status": "hardware_validation_pending",
+      "notes": "GSP-RM/OpenRM open GPU kernel modules are the default configuration for Blackwell Ultra."
+    },
+    {
+      "package_name": "cuda-toolkit-13-0",
+      "package_version": "13.0.3-1 (DGX OS 7.6.0; Dev Guide also documents CUDA 13.1)",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "2f2e428cc8c823d50568a8a0643814c2ab562199d431be9b96296182d704db0f"
+      },
+      "license": "NVIDIA CUDA Toolkit EULA",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station"],
+      "dependencies": ["nvidia-driver-580-open"],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "doca-bos8-latest-repo",
+      "package_version": "26.02-2",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "120de40bf0c9f5b33c9fd5e204b25e802a06ba6807bcf23c0245fd270b56d822"
+      },
+      "license": "NVIDIA DOCA EULA",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station", "dgx-gb300"],
+      "dependencies": ["nvidia-repo-keys"],
+      "verification_status": "inspected",
+      "notes": "Enables DOCA-OFED host drivers for ConnectX-8 800 Gb/s SuperNIC."
+    },
+    {
+      "package_name": "nvidia-system-mlnx-drivers",
+      "package_version": "2404.26.01-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "47c18bb35b119702a9cb7bab72765ba577002276bab28fc284f2601449d4c791"
+      },
+      "license": "NVIDIA DOCA EULA",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station", "dgx-gb300"],
+      "dependencies": ["doca-bos8-latest-repo"],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "dgxstation-desktop",
+      "package_version": "25.11-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "e9b5a4125d0ae41c780af3b52c755925c07494f2a3ff5382fc4de6bb3555e56f"
+      },
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station"],
+      "dependencies": ["nvidia-system-station"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "nvidia-gb300ws-audio-ucm",
+      "package_version": "26.06-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/dgx",
+      "cryptographic_checksum": null,
+      "license": "NVIDIA Software License Agreement",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station"],
+      "dependencies": [],
+      "verification_status": "inspected",
+      "notes": "Observed in live NVIDIA BaseOS ARM64 noble-updates/dgx index on 2026-12-16."
+    },
+    {
+      "package_name": "datacenter-gpu-manager-4-cuda13",
+      "package_version": "1:4.6.1-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "628c0c0d6858409b49e8f77d49247a88c62abbb820922ac5db97eac9d39170cb"
+      },
+      "license": "Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station"],
+      "dependencies": [],
+      "verification_status": "hardware_validation_pending"
+    },
+    {
+      "package_name": "nvidia-container-toolkit",
+      "package_version": "1.20.0-1",
+      "architecture": "arm64",
+      "upstream_repository": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/",
+      "source_revision": "Packages.gz (2026-12-15)",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "59d7534f2a44a0c187aabb64a0ebb7d73790bc1998535fa4e5da825174968c0f"
+      },
+      "license": "Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station"],
+      "dependencies": ["docker-ce"],
+      "verification_status": "inspected"
+    },
+    {
+      "package_name": "docker-ce",
+      "package_version": "5:29.6.2-1~ubuntu.24.04~noble",
+      "architecture": "arm64",
+      "upstream_repository": "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/",
+      "source_revision": "noble-updates/common",
+      "cryptographic_checksum": {
+        "algorithm": "sha256",
+        "value": "92f6e8a8282823f82a27daaf80f4fd2b254188b37233cf787c7f6379b6710153"
+      },
+      "license": "Apache-2.0",
+      "installation_status": "platform_default",
+      "hardware_compatibility": ["gb300-dgx-station"],
+      "dependencies": ["containerd.io"],
+      "verification_status": "inspected"
+    }
+  ]
+}

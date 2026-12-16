@@ -1,0 +1,45 @@
+# NVIDIA DGX Station (GB300 Grace Blackwell Ultra) & Legacy DGX Station Reference Metadata
+# Retrieval Date (UTC): 2026-12-16
+# Official Sources:
+#   - https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/overview.html (Updated Nov 16, 2026)
+#   - https://docs.nvidia.com/dgx/dgx-station-development-guide/latest/porting/software-requirements.html
+#   - https://www.nvidia.com/en-us/products/workstations/dgx-station/
+
+platform:
+  name: "NVIDIA DGX Station (GB300 Grace Blackwell Ultra)"
+  soc: "NVIDIA GB300 Grace Blackwell Ultra Desktop Superchip"
+  architecture: "arm64 (AArch64)"
+  docs_last_updated: "2026-11-16"
+  retrieval_date_utc: "2026-12-16"
+  distinction_from_legacy_dgx_station: >
+    The current DGX Station (GB300) is an ARM64 Grace Blackwell Ultra deskside workstation.
+    Legacy DGX Station A100 / A800 systems are x86_64 systems running DGX OS 7 (min ISO 5.0.2,
+    kernel 6.8 generic, no DOCA-OFED required). Original DGX Station (V100) reached End of Support in August 2025.
+
+hardware_specifications_gb300:
+  cpu: "72-core NVIDIA Grace CPU (ARM Neoverse V2, ARMv9.0, 4x 128-bit SVE2, 114 MB L3 cache)"
+  gpu: "1x NVIDIA Blackwell Ultra GPU (5th-gen Tensor Cores, NVFP4, up to 20 PFLOPS AI compute)"
+  memory:
+    total_coherent_gb: 748
+    cpu_lpddr5x_ecc: "496 GB (396 GB/s, SOCAMM modules)"
+    gpu_hbm3e_ecc: "252 GB (7.1 TB/s)"
+    interconnect: "NVLink-C2C (900 GB/s bidirectional coherent)"
+  storage: "4x internal M.2 2280 NVMe SSDs (2x PCIe Gen5 x4 OS RAID 1 + 2x PCIe Gen6 x4 data/cache)"
+  networking:
+    - "NVIDIA ConnectX-8 SuperNIC (2x 400 Gb/s QSFP112 ports, up to 800 Gb/s Ethernet)"
+    - "1x 10 GbE RJ-45 in-band management"
+    - "1x 1 GbE RJ-45 dedicated BMC out-of-band management (Redfish + web UI)"
+  display_expansion: "PCIe x16 Gen5 add-in GPU slot (supports RTX PRO 6000 Blackwell Workstation/Max-Q, RTX PRO 4000/2000 Blackwell)"
+
+software_stack_gb300:
+  os: "Ubuntu with NVIDIA AI Developer Tools (Ubuntu 24.04 LTS server image + desktop packages)"
+  kernel: "Linux 6.17+ NVIDIA 64 KB page-size kernel (linux-nvidia-64k-hwe-24.04; aligns with DGX OS 7.6.0 7.0.0-1018-nvidia-64k)"
+  gpu_driver: "NVIDIA Open GPU Kernel Modules (nvidia-open / GSP-RM, R580+)"
+  cuda_toolkit: "CUDA 13.1 (DGX Station Development Guide); DGX OS 7.6.0 provides 13.0.3 / R620 repo 13.5.1"
+  networking_stack: "NVIDIA DOCA Host / DOCA-OFED (for ConnectX-8 SuperNIC)"
+  core_libraries: ["NCCL", "cuDNN", "TensorRT", "TensorRT-LLM", "NVIDIA Container Toolkit", "DCGM"]
+  firmware_management: "BMC Redfish UpdateService + UEFI capsule updates (OEM-signed)"
+  security: "UEFI Secure Boot + TPM 2.0 attestation (ON by default)"
+  recovery: "USB boot media or BMC virtual media using OEM-supplied recovery images"
+  verification_status: "documented"
+  hardware_validation_note: "Physical GB300 hardware required for runtime validation."

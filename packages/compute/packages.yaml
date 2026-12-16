@@ -1,0 +1,127 @@
+# NVIDIA Computational Ecosystem Package Catalogue
+# Retrieval Date (UTC): 2026-12-16
+# Policy: Clearly separate platform defaults, officially supported optional packages,
+#         future DAYSTROM candidates, and platform-incompatible components.
+
+category: compute
+retrieval_date_utc: "2026-12-16"
+
+packages:
+  - name: "nvidia-driver-580-open"
+    component: "NVIDIA Open GPU Kernel Modules & Userspace Driver (R580 LTS)"
+    observed_version: "580.178.04-1ubuntu1 (DGX OS 7.6.0 & Spark FE) / 580.196.11-1ubuntu1 (CUDA repo Dec 2026)"
+    upstream_repo: "https://github.com/NVIDIA/open-gpu-kernel-modules (kernel modules) + NVIDIA CUDA/BaseOS APT"
+    license: "Dual MIT/GPL-2.0 (kernel modules); NVIDIA Software License Agreement (userspace binaries)"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    platforms: ["dgx-spark", "dgx-station-gb300", "dgx-gb200", "dgx-gb300", "rtx-pro-6000-blackwell"]
+    notes: "Requires nvidia-driver-pinning-580 (580-1ubuntu3). DGX Spark uses Canonical-signed driver packages. Not runnable in Apple Silicon VMs."
+    verification_status: "hardware_validation_pending"
+
+  - name: "cuda-toolkit-13-0"
+    component: "NVIDIA CUDA Toolkit (R580-aligned 13.0.3)"
+    observed_version: "13.0.3-1 (DGX OS 7.6.0 & DGX Spark FE)"
+    upstream_repo: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/"
+    license: "NVIDIA CUDA Toolkit End User License Agreement (Proprietary)"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    platforms: ["dgx-spark", "dgx-station-gb300"]
+    notes: "Installed by default on DGX Spark and DGX Stations; optional on enterprise DGX Servers. DGX Station GB300 dev guide references CUDA 13.1; R620 repo provides CUDA 13.5.1."
+    verification_status: "hardware_validation_pending"
+
+  - name: "libcudnn9-cuda-13"
+    component: "NVIDIA cuDNN"
+    observed_version: "9.24.0.43-1 (DGX OS 7.6.0) / 9.29.0.40-1 (CUDA repo Dec 2026)"
+    upstream_repo: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/"
+    license: "NVIDIA Software License Agreement — cuDNN Supplement (Proprietary)"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    verification_status: "hardware_validation_pending"
+
+  - name: "libnccl2"
+    component: "NVIDIA Collective Communications Library (NCCL)"
+    observed_version: "2.31.2 (DGX OS 7.6.0) / 2.32.7 (CUDA repo Dec 2026) / 2.30u1 (DGX Spark June 2026 notes)"
+    upstream_repo: "https://github.com/NVIDIA/nccl"
+    license: "BSD-3-Clause"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    verification_status: "hardware_validation_pending"
+
+  - name: "tensorrt"
+    component: "NVIDIA TensorRT"
+    observed_version: "10.14.1.48-1+cuda13.0 (DGX Spark FE) / 11.5.0.63-1+cuda13.5 (CUDA repo Dec 2026)"
+    upstream_repo: "https://github.com/NVIDIA/TensorRT (OSS plugins/parsers) + NVIDIA CUDA APT (core runtime)"
+    license: "Apache-2.0 (OSS components) + NVIDIA TensorRT SLA (Proprietary core libraries)"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    verification_status: "hardware_validation_pending"
+
+  - name: "nvidia-container-toolkit"
+    component: "NVIDIA Container Toolkit"
+    observed_version: "1.20.0-1 (DGX OS 7.6.0) / 1.20.2-1 (CUDA repo Dec 2026)"
+    upstream_repo: "https://github.com/NVIDIA/nvidia-container-toolkit"
+    license: "Apache-2.0"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    verification_status: "inspected"
+
+  - name: "nvidia-utils-580 / libnvidia-ml"
+    component: "NVIDIA Management Library (NVML) & nvidia-smi"
+    observed_version: "580.178.04 (bundled with R580 driver)"
+    upstream_repo: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/"
+    license: "NVIDIA Software License Agreement (Proprietary)"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    notes: "On DGX Spark iGPU/UMA, nvidia-smi reports 'Memory-Usage: Not Supported' by design."
+    verification_status: "hardware_validation_pending"
+
+  - name: "datacenter-gpu-manager-4-cuda13"
+    component: "NVIDIA Data Center GPU Manager (DCGM)"
+    observed_version: "1:4.6.1-1 (DGX OS 7.6.0) / 1:4.8.0-2 (CUDA repo Dec 2026)"
+    upstream_repo: "https://github.com/NVIDIA/DCGM"
+    license: "Apache-2.0"
+    architectures: ["arm64", "amd64"]
+    classification: "platform_default"
+    verification_status: "hardware_validation_pending"
+
+  - name: "nvsm"
+    component: "NVIDIA System Management (NVSM)"
+    observed_version: "26.06.03"
+    upstream_repo: "https://repo.download.nvidia.com/baseos/ubuntu/noble/"
+    license: "NVIDIA Software License Agreement (Proprietary)"
+    architectures: ["arm64", "amd64"]
+    classification: "officially_supported_optional"
+    notes: "Included via nvidia-system-utils on enterprise DGX systems; optional on workstation/custom installs."
+    verification_status: "inspected"
+
+  - name: "nvidia-spark-mlnx-firmware-manager / fwupd"
+    component: "NVIDIA Firmware Interfaces"
+    observed_version: "nvidia-spark-mlnx-firmware-manager 5.0.8-1 (ARM64 BaseOS)"
+    upstream_repo: "https://repo.download.nvidia.com/baseos/ubuntu/noble/arm64/"
+    license: "NVIDIA Software License Agreement (Proprietary)"
+    architectures: ["arm64"]
+    classification: "platform_default"
+    platforms: ["dgx-spark"]
+    notes: "Baseline scripts NEVER flash firmware automatically."
+    verification_status: "inspected"
+
+  - name: "nvidia-fabricmanager"
+    component: "NVIDIA Fabric Manager"
+    observed_version: "R580 branch (unversioned package name since R580)"
+    upstream_repo: "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/"
+    license: "NVIDIA Software License Agreement (Proprietary)"
+    architectures: ["arm64", "amd64"]
+    classification: "incompatible_or_unverified"
+    platforms: ["dgx-a100", "dgx-h100", "dgx-h200", "dgx-b200", "dgx-b300"]
+    notes: "REQUIRED on NVSwitch servers (DGX A100/H100/H200/B200/B300); EXPLICITLY NOT INSTALLED on DGX Spark or DGX Station A100/A800; DGX GB200/GB300 uses nvidia-imex instead."
+    verification_status: "documented"
+
+  - name: "nvidia-gpu-operator"
+    component: "NVIDIA GPU Operator (Kubernetes)"
+    observed_version: "v26.3 (docs verified Dec 2026; supports DGX Spark, DGX B200, DGX B300)"
+    upstream_repo: "https://github.com/NVIDIA/gpu-operator"
+    license: "Apache-2.0"
+    architectures: ["arm64", "amd64"]
+    classification: "daystrom_future_candidate"
+    notes: "Officially supported by NVIDIA for Kubernetes clusters including DGX Spark, but NOT installed in pristine standalone DGX OS baseline."
+    verification_status: "documented"

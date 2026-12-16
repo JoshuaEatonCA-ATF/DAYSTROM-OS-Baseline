@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_version": "0.0.1",
+  "retrieved_utc": "2026-12-16T15:24:00Z",
+  "repository_documentation_and_scripts_license": "Proprietary / EATUN Project DAYSTROM Internal Reference (pending formal repository LICENSE selection by EATUN)",
+  "components": [
+    {
+      "component": "Ubuntu 24.04.5 LTS Base System",
+      "spdx_expression": "GPL-2.0-only AND GPL-3.0-or-later AND LGPL-2.1-or-later AND Apache-2.0 AND MIT AND BSD-3-Clause",
+      "category": "open_source_aggregate",
+      "redistributable_in_repo": false,
+      "reason": "Large binary OS distribution; referenced via official Canonical mirrors and checksums."
+    },
+    {
+      "component": "Linux Kernel (Canonical Ubuntu & linux-nvidia)",
+      "spdx_expression": "GPL-2.0-only WITH Linux-syscall-note",
+      "category": "copyleft_foss",
+      "redistributable_in_repo": false,
+      "reason": "Large upstream Git tree; tracked by official Launchpad source URL."
+    },
+    {
+      "component": "NVIDIA DGX OS 7 / DGX Spark OS & System Packages",
+      "spdx_expression": "LicenseRef-NVIDIA-SLA",
+      "category": "proprietary_restricted",
+      "redistributable_in_repo": false,
+      "reason": "Proprietary NVIDIA software governed by NVIDIA Software License Agreement and DGX Spark EULA."
+    },
+    {
+      "component": "NVIDIA Open GPU Kernel Modules",
+      "spdx_expression": "MIT OR GPL-2.0-only",
+      "category": "permissive_or_copyleft_foss",
+      "redistributable_in_repo": false,
+      "reason": "Upstream Git repository tracked by reference; userspace driver and GSP firmware remain proprietary."
+    },
+    {
+      "component": "NVIDIA GPU Userspace Driver & GSP Firmware",
+      "spdx_expression": "LicenseRef-NVIDIA-SLA",
+      "category": "proprietary_restricted",
+      "redistributable_in_repo": false,
+      "reason": "Proprietary binaries; never committed to Git."
+    },
+    {
+      "component": "NVIDIA CUDA Toolkit",
+      "spdx_expression": "LicenseRef-NVIDIA-CUDA-EULA",
+      "category": "proprietary_restricted",
+      "redistributable_in_repo": false,
+      "reason": "Proprietary toolkit governed by NVIDIA CUDA Toolkit EULA."
+    },
+    {
+      "component": "NVIDIA cuDNN",
+      "spdx_expression": "LicenseRef-NVIDIA-cuDNN-SLA",
+      "category": "proprietary_restricted",
+      "redistributable_in_repo": false,
+      "reason": "Proprietary library governed by NVIDIA cuDNN SLA."
+    },
+    {
+      "component": "NVIDIA TensorRT",
+      "spdx_expression": "Apache-2.0 AND LicenseRef-NVIDIA-TensorRT-SLA",
+      "category": "mixed_oss_and_proprietary",
+      "redistributable_in_repo": false,
+      "reason": "Core runtime libraries are proprietary; OSS components are Apache-2.0."
+    },
+    {
+      "component": "NVIDIA NCCL",
+      "spdx_expression": "BSD-3-Clause",
+      "category": "permissive_foss",
+      "redistributable_in_repo": false,
+      "reason": "Tracked via official GitHub & NVIDIA APT metadata."
+    },
+    {
+      "component": "NVIDIA Container Toolkit & DCGM",
+      "spdx_expression": "Apache-2.0",
+      "category": "permissive_foss",
+      "redistributable_in_repo": false,
+      "reason": "Tracked via official GitHub & NVIDIA APT metadata."
+    },
+    {
+      "component": "NVIDIA DOCA Host / DOCA-OFED",
+      "spdx_expression": "LicenseRef-NVIDIA-DOCA-EULA",
+      "category": "proprietary_restricted",
+      "redistributable_in_repo": false,
+      "reason": "Proprietary networking stack governed by NVIDIA DOCA EULA."
+    },
+    {
+      "component": "rdma-core",
+      "spdx_expression": "GPL-2.0-only OR BSD-2-Clause",
+      "category": "dual_foss",
+      "redistributable_in_repo": false,
+      "reason": "Installed from signed Ubuntu 24.04 APT repositories."
+    },
+    {
+      "component": "OpenUCX & Open MPI",
+      "spdx_expression": "BSD-3-Clause",
+      "category": "permissive_foss",
+      "redistributable_in_repo": false,
+      "reason": "Installed from signed Ubuntu 24.04 APT repositories."
+    },
+    {
+      "component": "Docker Engine (CE) & containerd",
+      "spdx_expression": "Apache-2.0",
+      "category": "permissive_foss",
+      "redistributable_in_repo": false,
+      "reason": "Installed from NVIDIA BaseOS or Docker official APT repositories."
+    },
+    {
+      "component": "fwupd",
+      "spdx_expression": "LGPL-2.1-or-later",
+      "category": "weak_copyleft_foss",
+      "redistributable_in_repo": false,
+      "reason": "Installed from Ubuntu 24.04 APT; vendor firmware capsules are proprietary and excluded."
+    },
+    {
+      "component": "Prometheus & OpenTelemetry Collector",
+      "spdx_expression": "Apache-2.0",
+      "category": "permissive_foss",
+      "redistributable_in_repo": false,
+      "reason": "Optional future DAYSTROM candidates; excluded from pristine baseline."
+    }
+  ]
+}
