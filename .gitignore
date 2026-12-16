@@ -1,0 +1,72 @@
+# DAYSTROM OS — Baseline (.gitignore)
+# Prevent accidental commits of proprietary artifacts, firmware, credentials, or large downloaded media.
+
+# Downloaded upstream OS images, ISOs, recovery archives, and packages
+*.iso
+*.img
+*.img.xz
+*.qcow2
+*.vmdk
+*.ova
+*.vhd
+*.wsl
+*.deb
+*.udeb
+*.ddeb
+*.rpm
+*.cab
+*.cap
+*.bin
+*.rom
+*.fw
+*.tar.gz
+*.tgz
+*.tar.xz
+*.zsync
+*.torrent
+
+# Cryptographic keys, certificates, credentials, and tokens
+*.gpg
+*.asc
+*.key
+*.pem
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+.env
+.env.*
+!.env.example
+*credentials*
+*secret*
+*token*
+!scripts/validate-repo.py
+!tests/test-security-hygiene.sh
+!security/*
+
+# Generated local workspace outputs & caches
+.cache/
+build/
+dist/
+out/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.log
+artifacts/
+upstream-cache/
+mirror/
+inventories/local-*.json
+benchmarks/results/*.json
+!benchmarks/templates/*.json
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
