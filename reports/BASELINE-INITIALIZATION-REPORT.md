@@ -23,8 +23,14 @@ All upstream software versions, repository endpoints, and SHA-256 checksums were
 - **Initial State Observed:** Empty repository (`0` commits, `0` branches, no existing files or naming conflicts)
 - **Root Bootstrap Commit (`main`):** `65122d2` (`chore: initialize DAYSTROM-OS-Baseline repository root` — empty root commit required to allow opening a review PR against `main` without merging Baseline files prior to review)
 - **Initialization Branch:** `init/baseline-v0.0.1`
-- **Pull Request URL:** *(populated upon PR creation — see final PR link in handover summary and git history)*
-- **Commit History:** See `git log --oneline main..init/baseline-v0.0.1`
+- **Pull Request URL:** <https://github.com/JoshuaEatonCA-ATF/DAYSTROM-OS-Baseline/pull/1>
+- **Commit Identifiers (`main..init/baseline-v0.0.1`):**
+  - `65122d2` (`main`) — `chore: initialize DAYSTROM-OS-Baseline repository root`
+  - `e2d157e` — `chore: initialize Baseline v0.0.1 governance, version, and core documentation`
+  - `be005eb` — `feat(upstream): add verified Ubuntu 24.04.5 and NVIDIA DGX OS 7 catalogues, manifests, and licenses`
+  - `a41f614` — `feat(provisioning): add platform profiles, APT/cloud-init templates, and reproducible scripts`
+  - `b898d4a` — `feat(ci): add security framework, 17-category benchmark templates, tests, workflows, docs, and handover report`
+  - *(plus final handover metadata update recording PR #1 URL)*
 
 ---
 
