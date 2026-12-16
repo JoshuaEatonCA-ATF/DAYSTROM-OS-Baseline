@@ -47,7 +47,7 @@ All upstream software versions, repository endpoints, and SHA-256 checksums were
 | Automated CI workflows & local validation suite | **Completed** | 3 SHA-pinned, least-privilege GitHub Actions workflows (including native AMD64 + ARM64 runners) + 5 local test scripts |
 | Comprehensive root & `docs/` documentation + candidate v0.0.1 release notes | **Completed** | All required docs including `docs/REPRODUCING_THE_BASELINE.md` and `docs/RELEASE_v0.0.1_CANDIDATE.md` |
 | Physical NVIDIA hardware validation (GB10, GB300, RTX PRO 6000, ConnectX RDMA) | **Deferred (Hardware Pending)** | No physical NVIDIA GPU/RDMA hardware available in Phase 1 devbox; accurately marked `hardware_validation_pending` |
-| Formal EATUN `LICENSE` file for original Baseline scripts/docs | **Deferred (Owner Decision)** | Upstream notices and `licenses/COMPONENT_LICENSES.json` complete; awaiting EATUN license choice for original files |
+| Formal EATUN `LICENSE` file for original Baseline scripts/docs | **Completed** | Added top-level Apache-2.0 `LICENSE` scoped to original Baseline files (preserving all upstream licenses) |
 | Merging PR to `main` & publishing official `v0.0.1` release | **Blocked / Awaiting Review** | Intentionally withheld per Phase 1 stopping rules until Joshua Eaton reviews and approves PR |
 
 ---
@@ -161,7 +161,6 @@ Executed locally on Ubuntu `24.04.5 LTS` (`x86_64`) development environment:
 - **Outstanding Dependencies:**
   - Physical NVIDIA DGX Spark Founders Edition (GB10) unit for Phase 1B validation.
   - Physical DGX Station GB300 and/or AMD64 Blackwell workstation (RTX PRO 6000 Blackwell) for secondary hardware validation.
-  - Maintainer selection of formal EATUN `LICENSE` file for original Baseline scripts and documentation.
 - **Unverified Assumptions (Explicitly Tracked):**
   - Runtime behavior of `linux-nvidia` (`7.0.0-1019`) and `nvidia-driver-580-open` (`580.178.04`) on physical GB10 hardware is documented/metadata-verified only until tested on-device.
   - OEM GB10 partner systems (e.g., Dell Pro Max with Grace Blackwell) are assumed to diverge from Founders Edition recovery and firmware timelines and must be validated individually per vendor.

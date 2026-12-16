@@ -17,5 +17,5 @@
 ## 3. Repository & Packaging Notes
 
 - **Proprietary Checksums Not Directly Inspectable Without Portal Login:** Enterprise DGX OS 7 ISO MD5 hashes are sourced from NVIDIA's published Release Notes; DGX Spark FE recovery `.tar.gz` checksums are not embedded because the archive is downloaded directly from `developer.nvidia.com` per operator session.
-- **Repository License Selection:** Upstream components are fully catalogued in `licenses/COMPONENT_LICENSES.json` and `THIRD_PARTY_NOTICES.md`, while EATUN's formal open-source or proprietary license file (`LICENSE`) for original Baseline scripts/docs is left for Joshua Eaton's selection during PR review.
+- **Repository License Scope:** Original Baseline scripts, manifests, templates, and documentation are licensed under `Apache-2.0` (`LICENSE`), while all referenced upstream software (Ubuntu, Canonical, Linux, NVIDIA DGX OS/CUDA/DOCA, and third-party OSS) remains governed strictly by its own licenses (`THIRD_PARTY_NOTICES.md`, `licenses/COMPONENT_LICENSES.json`).
 - **Outstanding External Dependencies:** Physical DGX Spark FE unit (primary), ConnectX-7 direct-attach/switch cables for multi-node NCCL/RDMA benchmarking, and AMD64 Blackwell workstation / DGX Station GB300 access for Phase 1B validation.

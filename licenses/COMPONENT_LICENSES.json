@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "baseline_version": "0.0.1",
   "retrieved_utc": "2026-12-16T15:24:00Z",
-  "repository_documentation_and_scripts_license": "Proprietary / EATUN Project DAYSTROM Internal Reference (pending formal repository LICENSE selection by EATUN)",
+  "repository_documentation_and_scripts_license": "Apache-2.0 (see top-level LICENSE; upstream components remain governed by their respective licenses)",
   "components": [
     {
       "component": "Ubuntu 24.04.5 LTS Base System",
